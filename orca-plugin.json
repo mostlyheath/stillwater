@@ -2,8 +2,8 @@
   "manifestVersion": 2,
   "id": "stillwater",
   "name": "Stillwater",
-  "version": "1.1.0",
-  "description": "A quiet, dark theme for Orca's interface, code editor, and terminals. Blended from Nord and Dracula.",
+  "version": "1.2.0",
+  "description": "Quiet dark and light themes for Orca's interface, code editor, and terminals. Inspired by Nord and Dracula.",
   "repository": "https://github.com/heath0xFF/stillwater",
   "license": "MIT",
   "engines": {
@@ -16,6 +16,11 @@
         "id": "stillwater-dark",
         "title": "Stillwater",
         "path": "themes/orca/stillwater-app.json"
+      },
+      {
+        "id": "stillwater-light",
+        "title": "Stillwater Light",
+        "path": "themes/orca/stillwater-light-app.json"
       }
     ],
     "terminalThemes": [
@@ -23,6 +28,11 @@
         "id": "stillwater-dark",
         "title": "Stillwater",
         "path": "themes/orca/stillwater-terminal.json"
+      },
+      {
+        "id": "stillwater-light",
+        "title": "Stillwater Light",
+        "path": "themes/orca/stillwater-light-terminal.json"
       }
     ]
   }

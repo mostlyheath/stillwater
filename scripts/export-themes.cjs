@@ -1,19 +1,24 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const { palette, serialize, serializeNeovim, serializeTern, serializeHunk, serializeOrcaTerminal, serializeOrcaApp } = require("../palette.js");
+const { palettes, serialize, serializeNeovim, serializeTern, serializeHunk, serializeOrcaTerminal, serializeOrcaApp } = require("../palette.js");
+
+function exportsFor(p) {
+  return [
+    [`themes/${p.file}`, serialize(p)],
+    [`lua/stillwater/palette${p.mode === "dark" ? "" : "_light"}.lua`, serializeNeovim(p)],
+    [`themes/tern/${p.file}.css`, serializeTern(p)],
+    [`themes/hunk/${p.id}.toml`, serializeHunk(p)],
+    [`themes/orca/${p.id}-terminal.json`, serializeOrcaTerminal(p)],
+    [`themes/orca/${p.id}-app.json`, serializeOrcaApp(p)],
+  ];
+}
 
 if (require.main === module) {
-  const directory = path.join(__dirname, "../themes");
-  fs.mkdirSync(directory, { recursive: true });
-  fs.writeFileSync(path.join(directory, palette.file), serialize(palette));
-  fs.writeFileSync(path.join(__dirname, "../lua/stillwater/palette.lua"), serializeNeovim(palette));
-  fs.mkdirSync(path.join(directory, "tern"), { recursive: true });
-  fs.writeFileSync(path.join(directory, "tern/Stillwater.css"), serializeTern(palette));
-  fs.mkdirSync(path.join(directory, "hunk"), { recursive: true });
-  fs.writeFileSync(path.join(directory, "hunk/stillwater.toml"), serializeHunk(palette));
-  fs.mkdirSync(path.join(directory, "orca"), { recursive: true });
-  fs.writeFileSync(path.join(directory, "orca/stillwater-terminal.json"), serializeOrcaTerminal(palette));
-  fs.writeFileSync(path.join(directory, "orca/stillwater-app.json"), serializeOrcaApp(palette));
+  for (const [file, content] of palettes.flatMap(exportsFor)) {
+    const dest = path.join(__dirname, "..", file);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.writeFileSync(dest, content);
+  }
 }
 
 module.exports = { serialize };

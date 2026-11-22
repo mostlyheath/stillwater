@@ -1,6 +1,6 @@
 # Stillwater
 
-A quiet, dark theme for terminals, Neovim, Orca, Tern, and Hunk, made for long sessions and blended from [Nord](https://www.nordtheme.com/) and [Dracula](https://draculatheme.com/).
+Quiet dark and light themes for terminals, Neovim, Orca, Tern, and Hunk. The original dark theme draws from [Nord](https://www.nordtheme.com/) and [Dracula](https://draculatheme.com/). [Stillwater Light](#stillwater-light) keeps the same color roles on a pale slate ground.
 
 ![Stillwater showing a git diff and test output](docs/terminal.png)
 
@@ -12,7 +12,24 @@ A quiet, dark theme for terminals, Neovim, Orca, Tern, and Hunk, made for long s
 - **Comments you can read.** ANSI 8 reaches 6.46:1 on the background.
 - **One loud thing.** The orchid block cursor is easy to find on a busy screen.
 
-## Install
+## Stillwater Light
+
+Stillwater Light uses a pale indigo-slate background (`#f4f5fb`), dark slate text (`#242a3e`), and an orchid block cursor. Periwinkle still marks functions, green marks strings, and frost cyan marks types. Open [the offline guide](index.html) and select **Stillwater Light** from the **Palette** menu to see the swatches, samples, and contrast checks.
+
+![Stillwater Light showing a git diff and test output](docs/terminal-light.png)
+
+Body text reaches 13.08:1 on the background, and comments reach 6.45:1. Unlike the dark theme, ANSI 0 is dark ink; the raised surface has its own color. ANSI 8 is still the comment color. Bright accents are darker than the normal accents so they have more contrast on the light ground.
+
+| App | Use Stillwater Light |
+| --- | --- |
+| Ghostty | Copy [`themes/Stillwater Light`](themes/Stillwater%20Light) into the themes folder. Set `theme = Stillwater Light`, or use `theme = light:Stillwater Light,dark:Stillwater` with both files installed. |
+| Rex | Use the [Rex import command](#rex) with `path="$PWD/themes/Stillwater Light"`. Importing also selects the theme. |
+| Tern | Copy [`themes/tern/Stillwater Light.css`](themes/tern/Stillwater%20Light.css) into the [Tern themes folder](#tern). Use **Light** appearance and select **Stillwater Light**. |
+| Hunk | Merge both tables from [`themes/hunk/stillwater-light.toml`](themes/hunk/stillwater-light.toml) into your [Hunk config](#hunk). Preview with `hunk diff --theme stillwater-light`. |
+| Orca | Load the [same plugin](#orca), then select **Stillwater Light** for the app and terminal light theme slots. If you use a separate light editor theme, select it there too. |
+| Neovim | Use `:colorscheme stillwater-light`. For lualine, set `theme = "stillwater-light"`. |
+
+## Install Stillwater (dark)
 
 Ghostty and Rex use one [Ghostty-format](https://ghostty.org/docs/features/theme) file, [`themes/Stillwater`](themes/Stillwater). Neovim and Orca use the plugins in this repo. Tern uses [`themes/tern/Stillwater.css`](themes/tern/Stillwater.css). Hunk uses [`themes/hunk/stillwater.toml`](themes/hunk/stillwater.toml). These themes leave fonts, opacity, and key bindings alone.
 
@@ -129,7 +146,7 @@ It covers Tree-sitter, LSP, diagnostics, and diffs, along with these plugins: bl
 
 ![A side-by-side diff in Stillwater](docs/neovim-diff.png)
 
-## Palette
+## Dark palette
 
 | Role | Hex | | ANSI | Normal | Bright |
 | --- | --- | --- | --- | --- | --- |
@@ -144,7 +161,7 @@ It covers Tree-sitter, LSP, diagnostics, and diffs, along with these plugins: bl
 
 ANSI 0 doubles as the raised surface color, and ANSI 8 as the comment color. A terminal palette can't set an editor's syntax rules, so choose ANSI 8 or `#9da5bf` for comments there.
 
-## Readability
+## Dark palette readability
 
 | Pair | Contrast |
 | --- | --- |
@@ -172,11 +189,11 @@ Known limits:
 
 ## Guide
 
-Open `index.html` in a browser for live specimens, every swatch, the full contrast and separation tables, and this comparison. It works offline, with no server, build step, or dependencies.
+Open `index.html` in a browser for live specimens, every swatch, the full contrast and separation tables, and this comparison. Use the **Palette** menu to switch between dark and light. It works offline, with no server, build step, or dependencies.
 
 ## Development
 
-`palette.js` is the source of truth. `themes/Stillwater`, `themes/orca/*.json`, `themes/tern/Stillwater.css`, `themes/hunk/stillwater.toml`, and `lua/stillwater/palette.lua` are generated from it, so don't edit those files by hand. Neovim highlight groups live in `lua/stillwater/highlights.lua`. Keep the default colors in `guide.css` in sync; the tests check them.
+`palette.js` is the source of truth for both variants. The files in `themes/` and the Neovim palettes in `lua/stillwater/palette*.lua` are generated from it. Do not edit those files by hand. Both variants use the same Neovim highlight groups in `lua/stillwater/highlights.lua`. Keep the dark fallback colors in `guide.css` in sync; the tests check them.
 
 ```sh
 node scripts/export-themes.cjs  # regenerate the theme files

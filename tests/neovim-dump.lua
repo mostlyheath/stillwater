@@ -1,9 +1,19 @@
 -- Loads the colorscheme in headless Neovim and writes its resolved highlights as JSON.
-local ok, failure = pcall(vim.cmd.colorscheme, "stillwater")
-local result = { ok = ok, error = ok and vim.NIL or tostring(failure), colors_name = vim.g.colors_name, groups = {} }
+local scheme = assert(arg[2])
+local light = scheme == "stillwater-light"
+vim.cmd.colorscheme(light and "stillwater" or "stillwater-light")
+local ok, failure = pcall(vim.cmd.colorscheme, scheme)
+local result = {
+  ok = ok,
+  error = ok and vim.NIL or tostring(failure),
+  colors_name = vim.g.colors_name,
+  background = vim.o.background,
+  groups = {},
+}
 
 if ok then
-  local definitions = require("stillwater.highlights")(require("stillwater.palette"), require("stillwater").options)
+  local palette = require(light and "stillwater.palette_light" or "stillwater.palette")
+  local definitions = require("stillwater.highlights")(palette, require("stillwater").options)
   for group in pairs(definitions) do
     local resolved = vim.api.nvim_get_hl(0, { name = group, link = false })
     result.groups[group] = {
@@ -11,13 +21,13 @@ if ok then
       bg = resolved.bg and string.format("#%06x", resolved.bg) or vim.NIL,
     }
   end
-  local lualine_ok, lualine = pcall(require, "lualine.themes.stillwater")
+  local lualine_ok, lualine = pcall(require, "lualine.themes." .. scheme)
   result.lualine = lualine_ok and lualine or vim.NIL
   result.terminal_color_1 = vim.g.terminal_color_1
   result.terminal_color_15 = vim.g.terminal_color_15
 
   require("stillwater").setup({ transparent = true })
-  vim.cmd.colorscheme("stillwater")
+  vim.cmd.colorscheme(scheme)
   local normal = vim.api.nvim_get_hl(0, { name = "Normal", link = false })
   result.transparent_bg = normal.bg and string.format("#%06x", normal.bg) or vim.NIL
 end

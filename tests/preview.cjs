@@ -43,6 +43,9 @@ const root = path.join(__dirname, "..");
     await frame.getByRole("button", { name: "Agent session", exact: true }).click();
     assert.equal(await frame.locator("#agent-view").isVisible(), true);
     assert.equal(await frame.locator("#terminal-view").isVisible(), false);
+    await frame.getByRole("combobox", { name: "Palette" }).selectOption("stillwater-light");
+    assert.equal(await frame.locator("#specimen-label").textContent(), "Stillwater Light");
+    assert.equal(await frame.locator("#agent-view").isVisible(), true);
     assert.deepEqual(errors, []);
     console.log("PASS isolated inline preview: initialization, swatches, contrast, comparison, and controls");
   } finally {

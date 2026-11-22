@@ -1,0 +1,25 @@
+# Stillwater Light — Light companion
+# Generated from palette.js. Run node scripts/export-themes.cjs to update.
+# ANSI 8 is the comment color; applications must choose to use it.
+background = #f4f5fb
+foreground = #242a3e
+cursor-color = #9b3278
+cursor-text = #f4f5fb
+selection-background = #aab6d4
+selection-foreground = #1b2034
+palette = 0=#252937
+palette = 1=#a4392c
+palette = 2=#124428
+palette = 3=#76510b
+palette = 4=#2a276e
+palette = 5=#852261
+palette = 6=#126171
+palette = 7=#343b50
+palette = 8=#4d5973
+palette = 9=#8f2a21
+palette = 10=#07351b
+palette = 11=#634006
+palette = 12=#201a56
+palette = 13=#69164b
+palette = 14=#084c59
+palette = 15=#1b2034

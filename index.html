@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Stillwater: a quiet terminal theme blending Nord and Dracula. See it at work, check its contrast, and get the theme file.">
+  <meta name="description" content="Stillwater: quiet dark and light themes inspired by Nord and Dracula. Preview both palettes, check contrast, and download the theme files.">
   <title>Stillwater — a quiet terminal palette</title>
   <link rel="stylesheet" href="guide.css">
 </head>
@@ -25,14 +25,19 @@
   <main id="main">
     <header class="intro">
       <h1>Stillwater</h1>
-      <p class="lead">Deeper surfaces. Richer color. Room to think.</p>
-      <p>An indigo-slate ground, darker than Nord or Dracula, with periwinkle, orchid, and frost accents at different depths. Made for coding, terminals, and agent sessions, with one loud thing on screen: the cursor.</p>
+      <p class="lead">Cool surfaces. Richer color. Room to think.</p>
+      <p>Deep indigo-slate or pale slate, with periwinkle, orchid, and frost accents at different depths. Made for coding, terminals, and agent sessions, with one loud thing on screen: the cursor.</p>
     </header>
 
     <section id="preview" aria-labelledby="preview-heading">
       <div class="section-heading">
         <h2 id="preview-heading">See it at work</h2>
-        <span class="meta">Illustrative output</span>
+        <label class="theme-picker" hidden>Palette
+          <select id="theme-picker">
+            <option value="stillwater">Stillwater</option>
+            <option value="stillwater-light">Stillwater Light</option>
+          </select>
+        </label>
       </div>
       <div class="terminal themed" id="specimen">
         <div class="terminal-toolbar">
@@ -112,15 +117,15 @@ lrwxr-xr-x  <span class="cyan">latest</span> -&gt; dist/v2
 <span class="purple">const</span> <span class="selection">ttl = options.ttl ?? 300;</span> <span class="cursor"> </span></pre>
         </div>
       </div>
-      <p class="caption">Line height is close to a real terminal’s. On narrow screens, scroll the code sideways to read long lines.</p>
-      <noscript><p>JavaScript is off. The theme file and install notes still work; enable JavaScript for swatches, contrast checks, and specimen tabs.</p></noscript>
+      <p class="caption">Illustrative output. Line height is close to a real terminal’s. On narrow screens, scroll the code sideways to read long lines.</p>
+      <noscript><p>JavaScript is off. The theme file and install notes still work; enable JavaScript to change the preview palette and see its swatches and contrast checks.</p></noscript>
     </section>
 
     <section id="palette" aria-labelledby="palette-heading">
       <div class="section-heading"><h2 id="palette-heading">A place for every color</h2><span class="meta" id="palette-label">Nord × Dracula</span></div>
       <div class="rationale">
-        <p><strong>The room is shared.</strong> The ground is darker than either parent, with their low chroma and a hue between them. Soft white text stays clear of pure white glare.</p>
-        <p><strong>The color is borrowed.</strong> ANSI blue turns periwinkle and magenta turns orchid, the same move Dracula makes, with about a fifth less chroma. Cyan stays close to Nord’s frost.</p>
+        <p id="palette-description">The ground is darker than either parent, with their low chroma and a hue between them.</p>
+        <p><strong>The color is borrowed.</strong> ANSI blue turns periwinkle and magenta turns orchid, the same move Dracula makes. Cyan takes its hue from Nord’s frost.</p>
         <p><strong>Depth does the sorting.</strong> Accents sit at different lightness levels, so they stay apart when hue is hard to see. The orchid cursor is the one thing meant to stand out.</p>
       </div>
       <h3>Surfaces &amp; text</h3>
@@ -152,7 +157,7 @@ lrwxr-xr-x  <span class="cyan">latest</span> -&gt; dist/v2
           <tbody id="separation-rows"></tbody>
         </table>
       </div>
-      <p class="note"><strong>Known limits.</strong> ANSI 0 is a surface color, not readable text on this background. Green and yellow stay close under protanopia. Dim text falls below 4.5:1 because the terminal fades it, and no comment color can fix that while staying quieter than body text; the 50% figure is an estimate, and terminals differ. A passing ratio does not prove comfort over a long session.</p>
+      <p class="note"><strong>Known limits.</strong> <span id="palette-limits">ANSI 0 is a surface color in dark Stillwater, not readable text.</span> Some simulated color pairs stay close. Dim text falls below 4.5:1 because the terminal fades it, and no comment color can fix that while staying quieter than body text; the 50% figure is an estimate, and terminals differ. A passing ratio does not prove comfort over a long session.</p>
     </section>
 
     <section id="compare" aria-labelledby="compare-heading">
@@ -167,7 +172,9 @@ lrwxr-xr-x  <span class="cyan">latest</span> -&gt; dist/v2
       <p>The theme file uses Ghostty’s format and sets terminal colors only. It leaves fonts, opacity, and key bindings alone. Neovim gets its own colorscheme. Orca gets a plugin for its interface, editor, and terminals. Tern gets a CSS theme. Hunk gets named TOML theme tables.</p>
       <div class="downloads">
         <a class="download" href="themes/Stillwater" download="Stillwater">Save Stillwater <span>Ghostty theme file</span></a>
+        <a class="download" href="themes/Stillwater%20Light" download="Stillwater Light">Save Stillwater Light <span>Ghostty theme file</span></a>
       </div>
+      <p>The examples below use the dark variant. For light file names and settings, see <a href="README.md#stillwater-light">the Stillwater Light install notes</a>.</p>
       <h3>Ghostty</h3>
       <p>Copy the file into your themes folder, then add <code>theme = Stillwater</code> to your Ghostty config.</p>
       <pre class="commands" tabindex="0" aria-label="Ghostty install commands"><code>mkdir -p ~/.config/ghostty/themes
@@ -178,7 +185,7 @@ cp themes/Stillwater ~/.config/ghostty/themes/</code></pre>
 cp themes/tern/Stillwater.css "$HOME/Library/Application Support/Tern/themes/"</code></pre>
       <p>In <strong>Settings → Appearance</strong>, use Dark appearance and select <strong>Stillwater</strong>. No plugin or restart is needed. Fonts and key bindings stay unchanged. See <a href="README.md#tern">the Tern notes</a> for other configuration paths and limits.</p>
       <h3>Hunk</h3>
-      <p>Merge both tables from <a href="themes/hunk/stillwater.toml" download="stillwater.toml">stillwater.toml</a> into your Hunk config without replacing other settings. Then preview the theme for one run:</p>
+      <p>Merge both tables from <a href="themes/hunk/stillwater.toml" download="stillwater.toml">stillwater.toml</a> into your Hunk config without replacing other settings. For Stillwater Light, use <a href="themes/hunk/stillwater-light.toml" download="stillwater-light.toml">stillwater-light.toml</a> and the name <code>stillwater-light</code>. Preview the theme for one run:</p>
       <pre class="commands" tabindex="0" aria-label="Hunk theme preview command"><code>hunk diff --theme stillwater</code></pre>
       <p>To make it the default, set <code>theme = "stillwater"</code> above all table headers. The theme covers the interface, diffs, notes, and syntax. See <a href="README.md#hunk">the Hunk notes</a> for config paths, safe installation, and limits.</p>
       <h3>Orca</h3>

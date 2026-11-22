@@ -1,10 +1,10 @@
 (() => {
   "use strict";
 
-  const { palette: stillwater, references, ansiNames, contrast, oklch, separation, fade, serialize, serializeHunk } = globalThis.Stillwater;
+  const { palette: stillwater, palettes, references, ansiNames, contrast, oklch, separation, fade, serialize, serializeHunk } = globalThis.Stillwater;
   const roles = [
     ["Background", "background"], ["Foreground", "foreground"],
-    ["Raised surface / ANSI 0", "surface"], ["Comments / ANSI 8", "comments"],
+    ["Raised surface", "surface"], ["Comments / ANSI 8", "comments"],
     ["Selection background", "selection-background"], ["Selection text", "selection-foreground"],
     ["Cursor", "cursor-color"], ["Cursor text", "cursor-text"],
   ];
@@ -42,7 +42,18 @@
   }
 
   function renderPalette(palette) {
-    applyPalette(document.querySelector("#specimen"), palette);
+    const root = document.documentElement;
+    const light = palette.mode === "light";
+    applyPalette(root, palette);
+    root.style.colorScheme = palette.mode;
+    root.style.setProperty("--page", palette.background);
+    root.style.setProperty("--rule", palette["selection-background"]);
+    root.style.setProperty("--link", palette.ansi[6]);
+    root.style.setProperty("--muted", light ? palette.ansi[8] : "");
+    document.querySelector("#palette-description").textContent = palette.description;
+    document.querySelector("#palette-limits").textContent = light
+      ? "ANSI 0 is dark ink in Stillwater Light. The raised surface has its own color."
+      : "ANSI 0 is a surface color in dark Stillwater, not readable text.";
     document.querySelector("#specimen-label").textContent = palette.name;
     document.querySelector("#palette-label").textContent = palette.blend;
     document.querySelector("#role-swatches").replaceChildren(...roles.map(([name, key]) =>
@@ -125,10 +136,17 @@
   }
 
   // Blob downloads work offline where browsers block file-to-file downloads.
-  for (const [name, content] of [[stillwater.file, serialize(stillwater)], ["stillwater.toml", serializeHunk(stillwater)]]) {
-    const file = new Blob([content], { type: "application/octet-stream" });
-    document.querySelector(`a[download="${name}"]`).href = URL.createObjectURL(file);
+  for (const palette of palettes) {
+    for (const [name, content] of [[palette.file, serialize(palette)], [`${palette.id}.toml`, serializeHunk(palette)]]) {
+      const file = new Blob([content], { type: "application/octet-stream" });
+      document.querySelector(`a[download="${name}"]`).href = URL.createObjectURL(file);
+    }
   }
+
+  const picker = document.querySelector("#theme-picker");
+  const selectPalette = () => renderPalette(palettes.find(({ id }) => id === picker.value) || stillwater);
+  picker.addEventListener("change", selectPalette);
+  picker.closest("label").hidden = false;
 
   for (const palette of [references.nord, stillwater, references.dracula]) {
     const sample = document.createElement("article");
@@ -170,5 +188,5 @@
 
   document.querySelector("#agent-view").hidden = true;
   document.querySelector("#stress-view").hidden = true;
-  renderPalette(stillwater);
+  selectPalette();
 })();

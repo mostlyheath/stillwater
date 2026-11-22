@@ -6,6 +6,8 @@
     name: "Stillwater",
     blend: "Nord × Dracula",
     file: "Stillwater",
+    id: "stillwater",
+    mode: "dark",
     description: "Each ANSI slot starts near the OKLCH midpoint of its parents, then moves for contrast and separation. The ground is darker than either parent, with a hue between the two.",
     background: "#1f222e",
     foreground: "#dfe3ed",
@@ -21,6 +23,30 @@
       "#a2a9ee", "#f5a3d4", "#95dded", "#eef0f6",
     ],
   };
+
+  const lightPalette = {
+    name: "Stillwater Light",
+    blend: "Light companion",
+    file: "Stillwater Light",
+    id: "stillwater-light",
+    mode: "light",
+    description: "A pale indigo-slate ground with deep, cool ink. Coral, periwinkle, orchid, and frost keep their roles without relying on glow from a dark background.",
+    background: "#f4f5fb",
+    foreground: "#242a3e",
+    surface: "#dce1ef",
+    "selection-background": "#aab6d4",
+    "selection-foreground": "#1b2034",
+    "cursor-color": "#9b3278",
+    "cursor-text": "#f4f5fb",
+    ansi: [
+      "#252937", "#a4392c", "#124428", "#76510b",
+      "#2a276e", "#852261", "#126171", "#343b50",
+      "#4d5973", "#8f2a21", "#07351b", "#634006",
+      "#201a56", "#69164b", "#084c59", "#1b2034",
+    ],
+  };
+
+  const palettes = [palette, lightPalette];
 
   // Parent values as shipped in Ghostty's bundled Nord and Dracula themes.
   const references = {
@@ -149,12 +175,12 @@
       cursor_text: p["cursor-text"],
       comment: p.ansi[8],
       cursor_line: fade(p.surface, p.background, 0.5),
-      line_nr: fade(p.ansi[8], p.background, 0.7),
+      line_nr: fade(p.ansi[8], p.background, p.mode === "light" ? 0.8 : 0.7),
       non_text: fade(p.ansi[8], p.background, 0.3),
       diff_add: fade(p.ansi[2], p.background, 0.16),
       diff_change: fade(p.ansi[4], p.background, 0.16),
       diff_delete: fade(p.ansi[1], p.background, 0.16),
-      diff_text: fade(p.ansi[4], p.background, 0.32),
+      diff_text: fade(p.ansi[4], p.background, p.mode === "light" ? 0.24 : 0.32),
     };
     names.forEach((name, index) => {
       colors[name] = p.ansi[index];
@@ -179,6 +205,8 @@
 
   function serializeTern(p) {
     const c = neovimColors(p);
+    // Tern paints white labels on filled controls in both modes.
+    const fill = (color) => p.mode === "light" ? color : fade(color, c.bg, 0.4);
     const colors = {
       "tv-bg": c.bg,
       "tv-fg": c.fg,
@@ -201,18 +229,17 @@
       t4: c.comment,
       accent: c.cyan,
       "accent-ink": c.cyan,
-      // Tern paints white labels on these fills, so use dark palette blends.
-      "accent-fill": fade(c.cyan, c.bg, 0.4),
+      "accent-fill": fill(c.cyan),
       a1: c.cyan,
       a2: c.blue,
       "grad-ink": c.bg,
       ok: c.green,
-      "ok-fill": fade(c.green, c.bg, 0.4),
+      "ok-fill": fill(c.green),
       bad: c.red,
-      "bad-fill": fade(c.red, c.bg, 0.4),
+      "bad-fill": fill(c.red),
       warn: c.yellow,
       live: c.magenta,
-      "live-fill": fade(c.magenta, c.bg, 0.4),
+      "live-fill": fill(c.magenta),
       "tk-comment": c.comment,
       "tk-doc": c.comment,
       "tk-keyword": c.magenta,
@@ -236,7 +263,7 @@
     return [
       "/* Generated from palette.js. Run node scripts/export-themes.cjs to update. */",
       ":root {",
-      "  color-scheme: dark;",
+      `  color-scheme: ${p.mode};`,
       ...Object.entries(colors).map(([key, value]) => `  --${key}: ${value};`),
       ...p.ansi.map((color, index) => `  --ansi${index}: ${color};`),
       "}",
@@ -262,6 +289,8 @@
   function serializeHunk(p) {
     const c = neovimColors(p);
     const selected = fade(c.blue, c.bg, 0.1);
+    // Keep word fills distinct from line tints without losing syntax contrast.
+    const wordFill = (color) => p.mode === "light" ? fade(color, c.bg, 0.15) : fade(color, "#000000", 0.18);
     const colors = {
       background: c.bg,
       panel: c.surface,
@@ -276,9 +305,8 @@
       movedAddedBg: fade(c.blue, c.bg, 0.08),
       movedRemovedBg: fade(c.magenta, c.bg, 0.08),
       contextBg: c.bg,
-      // Dark word fills keep syntax readable and clear Hunk's emphasis threshold.
-      addedContentBg: fade(c.green, "#000000", 0.18),
-      removedContentBg: fade(c.red, "#000000", 0.18),
+      addedContentBg: wordFill(c.green),
+      removedContentBg: wordFill(c.red),
       contextContentBg: c.bg,
       addedSignColor: c.green,
       removedSignColor: c.red,
@@ -328,13 +356,13 @@
     ];
     return [
       "# Generated from palette.js. Run node scripts/export-themes.cjs to update.",
-      "# Merge these tables into your Hunk config; select with --theme stillwater.",
-      "[themes.stillwater]",
-      'base = "github-dark-default"',
+      `# Merge these tables into your Hunk config; select with --theme ${p.id}.`,
+      `[themes.${p.id}]`,
+      `base = "github-${p.mode}-default"`,
       `label = ${JSON.stringify(p.name)}`,
       ...Object.entries(colors).map(([key, value]) => `${key} = "${value}"`),
       "",
-      "[themes.stillwater.syntax_scopes]",
+      `[themes.${p.id}.syntax_scopes]`,
       ...scopes.flatMap(([color, names]) => names.map((scope) => `"${scope}" = "${color}"`)),
       "",
     ].join("\n");
@@ -347,7 +375,7 @@
     ];
     return JSON.stringify({
       schemaVersion: 1,
-      mode: "dark",
+      mode: p.mode,
       terminal: {
         background: p.background,
         foreground: p.foreground,
@@ -364,7 +392,7 @@
     const c = neovimColors(p);
     return JSON.stringify({
       schemaVersion: 1,
-      base: "dark",
+      base: p.mode,
       tokens: {
         "--background": c.bg,
         "--foreground": c.fg,
@@ -429,7 +457,7 @@
   }
 
   const api = {
-    palette, references, ansiNames, contrast, oklch, separation, fade, serialize,
+    palette, lightPalette, palettes, references, ansiNames, contrast, oklch, separation, fade, serialize,
     neovimColors, serializeNeovim, serializeTern, serializeHunk, serializeOrcaTerminal, serializeOrcaApp,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

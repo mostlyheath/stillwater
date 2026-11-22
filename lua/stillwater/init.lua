@@ -11,15 +11,18 @@ function M.setup(options)
   M.options = vim.tbl_deep_extend("force", vim.deepcopy(defaults), options or {})
 end
 
-function M.load()
+function M.load(mode)
+  local light = mode == "light"
+  local colors = require(light and "stillwater.palette_light" or "stillwater.palette")
+
   if vim.g.colors_name then
     vim.cmd.highlight("clear")
   end
-  vim.o.background = "dark"
+  -- Clear the old name so a background change does not reload it.
+  vim.g.colors_name = nil
+  vim.o.background = light and "light" or "dark"
   vim.o.termguicolors = true
-  vim.g.colors_name = "stillwater"
-
-  local colors = require("stillwater.palette")
+  vim.g.colors_name = light and "stillwater-light" or "stillwater"
   for group, spec in pairs(require("stillwater.highlights")(colors, M.options)) do
     vim.api.nvim_set_hl(0, group, spec)
   end

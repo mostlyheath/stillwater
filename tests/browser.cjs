@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
-const { palette } = require("../palette.js");
+const { palette, palettes, lightPalette } = require("../palette.js");
 
 (async () => {
   const browser = await chromium.launch({
@@ -33,7 +33,7 @@ const { palette } = require("../palette.js");
       assert.equal(await page.locator("#contrast-rows .fail").count(), 1);
 
       assert.equal(await page.locator("#ansi-swatches .swatch-value").nth(1).textContent(), palette.ansi[1]);
-      const accent = await page.locator("#specimen").evaluate((el) => el.style.getPropertyValue("--ansi-1"));
+      const accent = await page.locator("#specimen").evaluate((el) => getComputedStyle(el).getPropertyValue("--ansi-1").trim());
       assert.equal(accent, palette.ansi[1]);
 
       await page.getByRole("button", { name: "Agent session", exact: true }).focus();
@@ -47,6 +47,19 @@ const { palette } = require("../palette.js");
       await page.getByRole("button", { name: "Terminal", exact: true }).click();
       assert.equal(await page.locator("#terminal-view").isVisible(), true);
 
+      const picker = page.getByRole("combobox", { name: "Palette" });
+      await picker.selectOption(lightPalette.id);
+      assert.equal(await page.locator("#specimen-label").textContent(), lightPalette.name);
+      assert.equal(await page.locator("#contrast-ground").textContent(), lightPalette.background);
+      assert.equal(await page.locator("#ansi-swatches .swatch-value").nth(1).textContent(), lightPalette.ansi[1]);
+      assert.equal(await page.locator("#contrast-rows .fail").count(), 0);
+      assert.equal(await page.locator("#specimen").evaluate((el) => getComputedStyle(el).colorScheme), "light");
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${name}, light`);
+      if (name !== "narrow") {
+        await page.screenshot({ path: path.join(output, `${name}-light-viewport.png`) });
+      }
+      await picker.selectOption(palette.id);
+      assert.equal(await page.locator("#contrast-rows .fail").count(), 1);
       await page.locator("summary").click();
       assert.equal(await page.locator("details").getAttribute("open"), "");
       if (name === "mobile") {
@@ -60,7 +73,8 @@ const { palette } = require("../palette.js");
       await page.locator("summary").click();
       await page.locator('nav a[href="#import"]').click();
       assert.equal(new URL(page.url()).hash, "#import");
-      for (const [filename, file] of [[palette.file, palette.file], ["stillwater.toml", "hunk/stillwater.toml"]]) {
+      const downloads = palettes.flatMap(({ id, file }) => [[file, file], [`${id}.toml`, `hunk/${id}.toml`]]);
+      for (const [filename, file] of downloads) {
         const link = page.locator(`a[download="${filename}"]`);
         const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
         assert.equal(download.suggestedFilename(), filename);

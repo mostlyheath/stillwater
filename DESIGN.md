@@ -87,7 +87,7 @@ The guide is a document with live color specimens, not a simulated terminal appl
 
 ## Colors
 
-The guide frame matches the terminal ground. Comparison samples use each theme’s own colors.
+The guide frame matches the selected variant's terminal ground. Comparison samples keep their own colors.
 
 ### Primary
 
@@ -99,7 +99,11 @@ Coral marks removed text and errors. Mint marks added text and success. Sand mar
 
 ### Neutral
 
-The page matches the terminal background, so the preview reads as dark as the real theme. The raised surface holds terminal controls. Soft white is the default text color; muted blue-gray is used for supporting prose. Borders and selection backgrounds use a slate between Nord’s and Dracula’s.
+The page matches the terminal background. The raised surface holds terminal controls. In the dark variant, soft white is the default text color and muted blue-gray is used for supporting prose. Borders and selection backgrounds use a slate between Nord’s and Dracula’s.
+
+### Light variant
+
+Stillwater Light uses pale indigo-slate for the ground and deep slate for text. Accents keep their syntax and state roles; their dark inks supply contrast without glow. The orchid block cursor stays easy to find. ANSI 0 is readable ink rather than a surface, and stronger bright accents use darker colors. Word changes in Hunk use a stronger tint than the line beneath them. Tern's filled controls use the dark accent colors so their white labels stay readable.
 
 The complete terminal palette, including selection and cursor pairs and every ANSI entry, is defined in `palette.js`. Do not derive export values from screenshots or this guide’s frame colors.
 
@@ -165,7 +169,7 @@ Preview content is explicitly illustrative. Color changes do not change that con
 
 ### Contrast details
 
-Use numeric ratios and text pass/fail labels, not color alone. Native details/summary holds the full ANSI table. Report real-use pairs too: accents on the raised surface, reverse badges, and estimated dim text. A separation table compares accents with each other. Low-contrast ANSI 0 is an explicit exception, never counted as readable text.
+Use numeric ratios and text pass/fail labels, not color alone. Native details/summary holds the full ANSI table. Report real-use pairs too: accents on the raised surface, reverse badges, and estimated dim text. A separation table compares accents with each other. In the dark variant, low-contrast ANSI 0 is an explicit exception, never counted as readable text.
 
 ## Do's and Don'ts
 
@@ -177,6 +181,6 @@ Use numeric ratios and text pass/fail labels, not color alone. Native details/su
 
 ### Don't:
 - **Don't** introduce neon, glow, or decorative motion.
-- **Don't** use ANSI 0 as text on the main background.
+- **Don't** use dark Stillwater's ANSI 0 as text on the main background.
 - **Don't** imply terminal colors control application truecolor output.
 - **Don't** change the active Rex theme without approval.
