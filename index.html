@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Stillwater: quiet dark and light themes inspired by Nord and Dracula. Preview both palettes, check contrast, and download the theme files.">
+  <meta name="description" content="Stillwater: quiet dark and light themes inspired by Nord and Dracula. Preview all three palettes, check contrast, and download the theme files.">
   <title>Stillwater — a quiet terminal palette</title>
   <link rel="stylesheet" href="guide.css">
 </head>
@@ -36,6 +36,7 @@
         <label class="theme-picker" hidden>Palette
           <select id="theme-picker">
             <option value="stillwater">Stillwater</option>
+            <option value="stillwater-deep">Stillwater Deep</option>
             <option value="stillwater-light">Stillwater Light</option>
           </select>
         </label>
@@ -173,9 +174,10 @@ lrwxr-xr-x  <span class="cyan">latest</span> -&gt; dist/v2
       <p>The theme file uses Ghostty’s format and sets terminal colors only. It leaves fonts, opacity, and key bindings alone. Neovim gets its own colorscheme. Orca gets a plugin for its interface, editor, and terminals. Tern gets a CSS theme. Hunk gets named TOML theme tables.</p>
       <div class="downloads">
         <a class="download" href="themes/Stillwater" download="Stillwater">Save Stillwater <span>Ghostty theme file</span></a>
+        <a class="download" href="themes/Stillwater%20Deep" download="Stillwater Deep">Save Stillwater Deep <span>Ghostty theme file</span></a>
         <a class="download" href="themes/Stillwater%20Light" download="Stillwater Light">Save Stillwater Light <span>Ghostty theme file</span></a>
       </div>
-      <p>The examples below use the dark variant. For light file names and settings, see <a href="README.md#stillwater-light">the Stillwater Light install notes</a>.</p>
+      <p>The examples below use the original theme. For other file names and settings, see the <a href="README.md#stillwater-deep">Stillwater Deep</a> and <a href="README.md#stillwater-light">Stillwater Light</a> install notes.</p>
       <h3>Ghostty</h3>
       <p>Copy the file into your themes folder, then add <code>theme = Stillwater</code> to your Ghostty config.</p>
       <pre class="commands" tabindex="0" aria-label="Ghostty install commands"><code>mkdir -p ~/.config/ghostty/themes
@@ -186,7 +188,7 @@ cp themes/Stillwater ~/.config/ghostty/themes/</code></pre>
 cp themes/tern/Stillwater.css "$HOME/Library/Application Support/Tern/themes/"</code></pre>
       <p>In <strong>Settings → Appearance</strong>, use Dark appearance and select <strong>Stillwater</strong>. No plugin or restart is needed. Fonts and key bindings stay unchanged. See <a href="README.md#tern">the Tern notes</a> for other configuration paths and limits.</p>
       <h3>Hunk</h3>
-      <p>Merge both tables from <a href="themes/hunk/stillwater.toml" download="stillwater.toml">stillwater.toml</a> into your Hunk config without replacing other settings. For Stillwater Light, use <a href="themes/hunk/stillwater-light.toml" download="stillwater-light.toml">stillwater-light.toml</a> and the name <code>stillwater-light</code>. Preview the theme for one run:</p>
+      <p>Merge both tables from <a href="themes/hunk/stillwater.toml" download="stillwater.toml">stillwater.toml</a> into your Hunk config without replacing other settings. For Stillwater Deep, use <a href="themes/hunk/stillwater-deep.toml" download="stillwater-deep.toml">stillwater-deep.toml</a> and the name <code>stillwater-deep</code>. For Stillwater Light, use <a href="themes/hunk/stillwater-light.toml" download="stillwater-light.toml">stillwater-light.toml</a> and the name <code>stillwater-light</code>. Preview the theme for one run:</p>
       <pre class="commands" tabindex="0" aria-label="Hunk theme preview command"><code>hunk diff --theme stillwater</code></pre>
       <p>To make it the default, set <code>theme = "stillwater"</code> above all table headers. The theme covers the interface, diffs, notes, and syntax. See <a href="README.md#hunk">the Hunk notes</a> for config paths, safe installation, and limits.</p>
       <h3>Orca</h3>

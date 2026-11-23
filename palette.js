@@ -46,7 +46,25 @@
     ],
   };
 
-  const palettes = [palette, lightPalette];
+  // Deep changes the ground and ink, not the accent roles. Keep the two ANSI
+  // aliases in step with their roles and leave the original array untouched.
+  const deepGround = "#171a24";
+  const deepSurface = "#252a38";
+  const deepPalette = {
+    ...palette,
+    name: "Stillwater Deep",
+    file: "Stillwater Deep",
+    id: "stillwater-deep",
+    blend: "Deeper dark companion",
+    description: "Deeper indigo-slate surfaces with softer text and comments. The syntax accents and orchid cursor keep their original colors.",
+    background: deepGround,
+    surface: deepSurface,
+    foreground: "#c6ccda",
+    "cursor-text": deepGround,
+    ansi: [deepSurface, ...palette.ansi.slice(1, 8), "#9099b1", ...palette.ansi.slice(9)],
+  };
+
+  const palettes = [palette, deepPalette, lightPalette];
 
   // Parent values as shipped in Ghostty's bundled Nord and Dracula themes.
   const references = {
@@ -165,6 +183,8 @@
   // Editor colors: the palette by name, plus backgrounds derived from it.
   function neovimColors(p) {
     const names = ["black", "red", "green", "yellow", "blue", "magenta", "cyan", "white"];
+    // Keep changed words distinct without losing body-text contrast on the tint.
+    const wordTint = fade(p.ansi[4], p.background, 0.32);
     const colors = {
       bg: p.background,
       fg: p.foreground,
@@ -180,7 +200,7 @@
       diff_add: fade(p.ansi[2], p.background, 0.16),
       diff_change: fade(p.ansi[4], p.background, 0.16),
       diff_delete: fade(p.ansi[1], p.background, 0.16),
-      diff_text: fade(p.ansi[4], p.background, p.mode === "light" ? 0.24 : 0.32),
+      diff_text: contrast(p.foreground, wordTint) >= 7 ? wordTint : fade(p.ansi[4], p.background, 0.24),
     };
     names.forEach((name, index) => {
       colors[name] = p.ansi[index];
@@ -457,7 +477,7 @@
   }
 
   const api = {
-    palette, lightPalette, palettes, references, ansiNames, contrast, oklch, separation, fade, serialize,
+    palette, deepPalette, lightPalette, palettes, references, ansiNames, contrast, oklch, separation, fade, serialize,
     neovimColors, serializeNeovim, serializeTern, serializeHunk, serializeOrcaTerminal, serializeOrcaApp,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

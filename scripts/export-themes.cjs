@@ -5,7 +5,7 @@ const { palettes, serialize, serializeNeovim, serializeTern, serializeHunk, seri
 function exportsFor(p) {
   return [
     [`themes/${p.file}`, serialize(p)],
-    [`lua/stillwater/palette${p.mode === "dark" ? "" : "_light"}.lua`, serializeNeovim(p)],
+    [`lua/stillwater/${p.id.replace("stillwater", "palette").replace("-", "_")}.lua`, serializeNeovim(p)],
     [`themes/tern/${p.file}.css`, serializeTern(p)],
     [`themes/hunk/${p.id}.toml`, serializeHunk(p)],
     [`themes/orca/${p.id}-terminal.json`, serializeOrcaTerminal(p)],

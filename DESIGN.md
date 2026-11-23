@@ -101,6 +101,10 @@ Coral marks removed text and errors. Mint marks added text and success. Sand mar
 
 The page matches the terminal background. The raised surface holds terminal controls. In the dark variant, soft white is the default text color and muted blue-gray is used for supporting prose. Borders and selection backgrounds use a slate between Nord’s and Dracula’s.
 
+### Deep variant
+
+Stillwater Deep uses the original dark accents on a deeper slate ground. Softer body text and comments reduce the contrast of a full screen of code. The raised surface still separates panels from the terminal. Keep the original dark and light variants independent of this choice.
+
 ### Light variant
 
 Stillwater Light uses pale indigo-slate for the ground and deep slate for text. Accents keep their syntax and state roles; their dark inks supply contrast without glow. The orchid block cursor stays easy to find. ANSI 0 is readable ink rather than a surface, and stronger bright accents use darker colors. Word changes in Hunk use a stronger tint than the line beneath them. Tern's filled controls use the dark accent colors so their white labels stay readable.

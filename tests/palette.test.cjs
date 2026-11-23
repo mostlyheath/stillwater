@@ -15,6 +15,16 @@ test("contrast uses standard sRGB luminance and rejects invalid input", () => {
   assert.throws(() => contrast("#fff", "#ffffff"));
 });
 
+test("Stillwater Deep keeps option C's neutrals and the original syntax accents", () => {
+  const deep = palettes.find(({ id }) => id === "stillwater-deep");
+  assert.deepEqual([deep.background, deep.surface, deep.foreground, deep.ansi[8]],
+    ["#171a24", "#252a38", "#c6ccda", "#9099b1"]);
+  for (const index of [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15]) {
+    assert.equal(deep.ansi[index], palette.ansi[index]);
+  }
+  assert.equal(deep["cursor-color"], palette["cursor-color"]);
+});
+
 test("Stillwater sits between its parents", () => {
   const p = palette;
   const { nord, dracula } = references;

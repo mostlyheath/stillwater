@@ -20,10 +20,10 @@ test("Orca exports are current and the manifest grants no execution", () => {
   assert.deepEqual(Object.keys(manifest.contributes).sort(), ["terminalThemes", "themes"]);
   for (const [kind, serialize] of [["themes", serializeOrcaApp], ["terminalThemes", serializeOrcaTerminal]]) {
     assert.deepEqual(new Set(manifest.contributes[kind].map(({ id }) => id)),
-      new Set(palettes.map((p) => `stillwater-${p.mode}`)));
+      new Set(["stillwater-dark", "stillwater-light", "stillwater-deep"]));
     assert.equal(manifest.contributes[kind].length, palettes.length);
     for (const palette of palettes) {
-      const contribution = manifest.contributes[kind].find(({ id }) => id === `stillwater-${palette.mode}`);
+      const contribution = manifest.contributes[kind].find(({ id }) => id === (palette.id === "stillwater" ? "stillwater-dark" : palette.id));
       assert.equal(contribution.title, palette.name);
       const content = fs.readFileSync(path.join(root, contribution.path), "utf8");
       assert.equal(content, serialize(palette));

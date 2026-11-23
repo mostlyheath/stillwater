@@ -1,6 +1,6 @@
 # Stillwater
 
-Quiet dark and light themes for terminals, Neovim, Orca, Tern, and Hunk. The original dark theme draws from [Nord](https://www.nordtheme.com/) and [Dracula](https://draculatheme.com/). [Stillwater Light](#stillwater-light) keeps the same color roles on a pale slate ground.
+Quiet dark and light themes for terminals, Neovim, Orca, Tern, and Hunk. The original dark theme draws from [Nord](https://www.nordtheme.com/) and [Dracula](https://draculatheme.com/). [Stillwater Deep](#stillwater-deep) pairs darker surfaces with softer text. [Stillwater Light](#stillwater-light) keeps the same color roles on a pale slate ground.
 
 ![Stillwater showing a git diff and test output](docs/terminal.png)
 
@@ -11,6 +11,19 @@ Quiet dark and light themes for terminals, Neovim, Orca, Tern, and Hunk. The ori
 - **Accents you can tell apart.** They sit at different lightness levels, so they stay distinct when hue alone isn't enough.
 - **Comments you can read.** ANSI 8 reaches 6.46:1 on the background.
 - **One loud thing.** The orchid block cursor is easy to find on a busy screen.
+
+## Stillwater Deep
+
+Stillwater Deep is option C from the [dark palette study](dark-study.html). It pairs a deeper slate background (`#171a24`) and panels (`#252a38`) with softer text (`#c6ccda`) and comments (`#9099b1`). The syntax accents, selection, and orchid cursor keep their colors. Text contrast is 10.8:1 on the background; comments reach 6.1:1 on the background and 5.0:1 on panels.
+
+| App | Use Stillwater Deep |
+| --- | --- |
+| Ghostty | Copy [`themes/Stillwater Deep`](themes/Stillwater%20Deep) into the themes folder. Set `theme = Stillwater Deep`. |
+| Rex | Use the [Rex import command](#rex) with `path="$PWD/themes/Stillwater Deep"`. Importing also selects the theme. |
+| Tern | Copy [`Stillwater Deep.css`](themes/tern/Stillwater%20Deep.css) into the [Tern themes folder](#tern). Select **Stillwater Deep** under **Dark** appearance. |
+| Hunk | Merge the two tables from [`stillwater-deep.toml`](themes/hunk/stillwater-deep.toml) into your [Hunk config](#hunk). Preview with `hunk diff --theme stillwater-deep`. |
+| Orca | Load the [Stillwater plugin](#orca). Select **Stillwater Deep** for the dark app and terminal slots, and for the editor if set separately. |
+| Neovim | Use `:colorscheme stillwater-deep`. For lualine, set `theme = "stillwater-deep"`. |
 
 ## Stillwater Light
 
@@ -189,11 +202,11 @@ Known limits:
 
 ## Guide
 
-Open `index.html` in a browser for live specimens, every swatch, the full contrast and separation tables, and this comparison. Use the **Palette** menu to switch between dark and light. It works offline, with no server, build step, or dependencies.
+Open `index.html` in a browser for live specimens, every swatch, the full contrast and separation tables, and this comparison. Use the **Palette** menu to switch between Stillwater, Stillwater Deep, and Stillwater Light. It works offline, with no server, build step, or dependencies.
 
 ## Development
 
-`palette.js` is the source of truth for both variants. The files in `themes/` and the Neovim palettes in `lua/stillwater/palette*.lua` are generated from it. Do not edit those files by hand. Both variants use the same Neovim highlight groups in `lua/stillwater/highlights.lua`. Keep the dark fallback colors in `guide.css` in sync; the tests check them.
+`palette.js` is the source of truth for all variants. The files in `themes/` and the Neovim palettes in `lua/stillwater/palette*.lua` are generated from it. Do not edit those files by hand. All variants use the same Neovim highlight groups in `lua/stillwater/highlights.lua`. Keep the dark fallback colors in `guide.css` in sync; the tests check them.
 
 ```sh
 node scripts/export-themes.cjs  # regenerate the theme files

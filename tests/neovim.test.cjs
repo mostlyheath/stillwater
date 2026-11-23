@@ -10,7 +10,7 @@ const nvim = spawnSync("nvim", ["--version"]).status === 0;
 
 for (const palette of palettes) {
   test(`${palette.name}: the generated Neovim palette is current`, () => {
-    const content = fs.readFileSync(path.join(root, `lua/stillwater/palette${palette.mode === "light" ? "_light" : ""}.lua`), "utf8");
+    const content = fs.readFileSync(path.join(root, `lua/stillwater/${palette.id.replace("stillwater", "palette").replace("-", "_")}.lua`), "utf8");
     assert.equal(content, serializeNeovim(palette));
   });
 

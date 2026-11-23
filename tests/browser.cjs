@@ -10,7 +10,7 @@ const { palette, palettes, lightPalette } = require("../palette.js");
     executablePath: process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
     headless: true,
   });
-  const output = path.join(__dirname, "../.impeccable/review");
+  const output = process.env.STILLWATER_REVIEW_DIR || path.join(__dirname, "../.impeccable/review");
   fs.mkdirSync(output, { recursive: true });
   const errors = [];
   const remoteRequests = [];
@@ -58,6 +58,10 @@ const { palette, palettes, lightPalette } = require("../palette.js");
       if (name !== "narrow") {
         await page.screenshot({ path: path.join(output, `${name}-light-viewport.png`) });
       }
+      await picker.selectOption("stillwater-deep");
+      assert.equal(await page.locator("#specimen-label").textContent(), "Stillwater Deep");
+      assert.equal(await page.locator("#contrast-ground").textContent(), "#171a24");
+      assert.equal(await page.locator("#comment-color").textContent(), "#9099b1");
       await picker.selectOption(palette.id);
       assert.equal(await page.locator("#contrast-rows .fail").count(), 1);
       await page.locator("summary").click();

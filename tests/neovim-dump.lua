@@ -12,7 +12,7 @@ local result = {
 }
 
 if ok then
-  local palette = require(light and "stillwater.palette_light" or "stillwater.palette")
+  local palette = require("stillwater." .. scheme:gsub("stillwater", "palette"):gsub("-", "_"))
   local definitions = require("stillwater.highlights")(palette, require("stillwater").options)
   for group in pairs(definitions) do
     local resolved = vim.api.nvim_get_hl(0, { name = group, link = false })

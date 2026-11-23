@@ -1,14 +1,15 @@
 (() => {
   "use strict";
 
-  const { palette, contrast } = globalThis.Stillwater;
-  // Keep these overrides local to the study. A preview must not become an export.
-  const current = { background: palette.background, surface: palette.surface, foreground: palette.foreground, "ansi-8": palette.ansi[8] };
-  const deeper = { ...current, background: "#171a24", surface: "#252a38" };
+  const { palette, deepPalette, contrast } = globalThis.Stillwater;
+  const neutrals = ({ background, surface, foreground, ansi }) => ({ background, surface, foreground, "ansi-8": ansi[8] });
+  const current = neutrals(palette);
+  const deep = neutrals(deepPalette);
+  const deeper = { ...current, background: deep.background, surface: deep.surface };
   const options = [
     ["A · Current", "The shipped dark palette.", current],
     ["B · Deeper slate", "Darker background and panel. Text stays the same.", deeper],
-    ["C · Softer ink", "The same surfaces as B, with softer text and comments.", { ...deeper, foreground: "#c6ccda", "ansi-8": "#9099b1" }],
+    ["C · Stillwater Deep", "The same surfaces as B, with softer text and comments.", deep],
   ];
 
   function renderCard(title, note, colors) {

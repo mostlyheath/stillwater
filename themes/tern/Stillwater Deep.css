@@ -1,0 +1,86 @@
+/* Generated from palette.js. Run node scripts/export-themes.cjs to update. */
+:root {
+  color-scheme: dark;
+  --tv-bg: #171a24;
+  --tv-fg: #c6ccda;
+  --tv-cur: #ec8ac7;
+  --tv-cur-ink: #171a24;
+  --tv-sel: #464d66;
+  --tv-sel-a: #464d66;
+  --tv-sel-b: #464d66;
+  --page: #171a24;
+  --panel: #171a24;
+  --card: #252a38;
+  --raise: #252a38;
+  --pop-bg: #252a38;
+  --code-bg: #171a24;
+  --tbl-head: #252a38;
+  --ink: #c6ccda;
+  --t1: #c6ccda;
+  --t2: #d5d9e4;
+  --t3: #9099b1;
+  --t4: #9099b1;
+  --accent: #74cde2;
+  --accent-ink: #74cde2;
+  --accent-fill: #3c6270;
+  --a1: #74cde2;
+  --a2: #8994e5;
+  --grad-ink: #171a24;
+  --ok: #70d689;
+  --ok-fill: #3b654c;
+  --bad: #ec7368;
+  --bad-fill: #6c3e3f;
+  --warn: #eec96e;
+  --live: #ec8ac7;
+  --live-fill: #6c4765;
+  --tk-comment: #9099b1;
+  --tk-doc: #9099b1;
+  --tk-keyword: #ec8ac7;
+  --tk-function: #8994e5;
+  --tk-macro: #ec8ac7;
+  --tk-variable: #c6ccda;
+  --tk-property: #74cde2;
+  --tk-string: #70d689;
+  --tk-escape: #74cde2;
+  --tk-number: #eec96e;
+  --tk-constant: #eec96e;
+  --tk-type: #74cde2;
+  --tk-tag: #ec8ac7;
+  --tk-heading: #ec8ac7;
+  --tk-link: #74cde2;
+  --tk-operator: #d5d9e4;
+  --tk-punct: #d5d9e4;
+  --tk-inserted: #70d689;
+  --tk-deleted: #ec7368;
+  --ansi0: #252a38;
+  --ansi1: #ec7368;
+  --ansi2: #70d689;
+  --ansi3: #eec96e;
+  --ansi4: #8994e5;
+  --ansi5: #ec8ac7;
+  --ansi6: #74cde2;
+  --ansi7: #d5d9e4;
+  --ansi8: #9099b1;
+  --ansi9: #f38a7f;
+  --ansi10: #89de9c;
+  --ansi11: #f6da8e;
+  --ansi12: #a2a9ee;
+  --ansi13: #f5a3d4;
+  --ansi14: #95dded;
+  --ansi15: #eef0f6;
+}
+
+#sidebar {
+  background-color: var(--card);
+}
+
+/* shortcut: .tn-div is internal to Tern; recheck after layout changes. */
+.tn-div::before {
+  display: block;
+  background: #6c7387;
+}
+
+.tn-div:hover::before,
+.tn-div.dragging::before {
+  background: var(--accent);
+}
