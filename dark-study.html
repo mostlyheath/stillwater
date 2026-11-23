@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Darker options — Stillwater</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to comparison</a>
+  <aside class="rail">
+    <a class="wordmark" href="index.html">Stillwater<span class="waterline" aria-hidden="true"></span></a>
+    <p class="rail-description">Dark palette study</p>
+    <nav aria-label="Guide"><a href="index.html">Back to the guide</a></nav>
+  </aside>
+  <main id="main">
+    <header class="intro">
+      <h1>How dark feels right?</h1>
+      <p class="lead">One terminal, three treatments. Only the neutrals change.</p>
+      <p>Compare A with B to judge the background. Then compare B with C to judge the text. Use your usual screen brightness. Nothing here changes your installed theme.</p>
+    </header>
+    <section aria-labelledby="samples-heading">
+      <div class="section-heading">
+        <h2 id="samples-heading">Dark options</h2>
+        <label class="theme-picker" hidden>View <select id="study-view"><option value="all">All three</option></select></label>
+      </div>
+      <noscript><p>Enable JavaScript to see the three previews.</p></noscript>
+      <div class="comparison study-grid" id="samples"></div>
+      <p class="caption">Illustrative output. Check the empty space, then read the comments, find the selected word, and locate the cursor. Aim for at least 7:1 for text and 4.5:1 for comments on both backgrounds.</p>
+    </section>
+  </main>
+  <template id="study-card">
+    <article class="study-card">
+      <h3></h3>
+      <div class="terminal">
+        <div class="study-bar"><span class="cyan">harbor</span> / <span class="comment">cache.ts</span></div>
+        <div class="terminal-body" tabindex="0" role="region" aria-label="Terminal and code sample">
+<pre><span class="comment"># Cache policy</span>
+<span class="purple">const</span> ttl = opts.ttl ?? <span class="yellow">300</span>;
+<span class="purple">if</span> (ttl === <span class="yellow">0</span>) <span class="blue">refresh</span>();
+
+<span class="cyan">main</span> $ git diff
+<span class="red">− ttl || 300</span>
+<span class="green">+ ttl ?? 300</span>
+
+<span class="cyan">main</span> $ npm test
+Reading cache policy…
+<span class="green">PASS</span>  zero skips the cache
+<span class="comment">2 passed · 0 failed</span>
+
+<span class="cyan">main</span> $ git <span class="selection">status</span> <span class="cursor"> </span></pre>
+        </div>
+      </div>
+      <p class="caption" data-note></p>
+      <details><summary>Colors and contrast</summary><dl class="study-metrics"></dl></details>
+    </article>
+  </template>
+  <script src="palette.js"></script>
+  <script src="dark-study.js"></script>
+</body>
+</html>
