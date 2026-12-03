@@ -188,6 +188,32 @@ The apps use the same word for the same thing.
 Delivery is not completion. Neither app says a request succeeded because an
 agent received it or finished a turn.
 
+## How much to show
+
+Agreed on 2026-12-03, after a review that listed every element in every view
+of both apps. The default is for a person in their first minute.
+
+1. **One main action per view.** It is the only control at full weight.
+2. **Say each fact once**, in the place the eye already goes for it.
+3. **Diagnostics appear when something is wrong or uncertain.** A connected
+   host, a saved file, and a fast read are the normal state and are not
+   announced.
+4. **A control appears when its state exists.**
+5. **Decide by default.** Use the last answer, and show a picker only when
+   there is a real choice.
+6. **Weight follows importance.** A filled button, color, and red are for the
+   main action and for danger about to happen.
+7. **One name per thing**, on its button, in its menu, in Settings, and in
+   the guide.
+8. **A new feature gets no new permanent control.** It goes into the palette
+   and the menus first, and earns a visible place by being used every session.
+
+What leaves the surface stays one step away: the command palette on ⌘K, the
+native menus, hover or keyboard focus on a row, and named switches. A switch
+brings one group of hidden things back, is off by default, and is remembered.
+There is no single switch for everything, and no control is shown on hover
+that is not also shown on focus.
+
 ## Open
 
 Each needs a decision before it changes an app.
