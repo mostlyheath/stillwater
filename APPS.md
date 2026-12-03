@@ -13,6 +13,32 @@ tone, what a button looks like, and how state is shown.
 which is a document and has its own rules (system fonts, no shadows). This
 page is about apps.
 
+## What the apps should be
+
+Four words, in this order when they pull against each other. Each has a test.
+
+- **Calm.** Nothing moves, flashes, or asks for attention unless the person
+  must act. When something appears because its state now exists, nothing else
+  shifts: no reflow, no change of scroll position, no control sliding
+  sideways. Motion is short and never loops. Color and red are spent only on
+  the main action and on danger about to happen. A long task shows one steady
+  line, not a row of spinners. *Test: record a session and watch it at four
+  times speed. Anything that catches the eye should be something the person
+  needed to see.*
+- **Simple.** Each view has one thing it is for, and shows what that needs.
+  The rules are under [How much to show](#how-much-to-show). *Test: a new
+  person can say what a view is for, and what to press, within a few
+  seconds.*
+- **Powerful.** Nothing is taken away to get there. Everything the app can do
+  is one step from the keyboard: the palette, the menus, and the named
+  switches. *Test: any action can be reached without the pointer, and anything
+  hidden can be brought back and stays back.*
+- **Durable.** Work is never lost and files are never surprised: drafts
+  survive failure, saves never overwrite a change made elsewhere, and what
+  the app writes can be read without it. An older copy keeps working when a
+  newer one has been run. *Test: kill the app at any moment, or change a file
+  underneath it, and nothing the person wrote is gone.*
+
 ## How this page is used
 
 - Change the language here first, then in each app. An app's `DESIGN.md` names
