@@ -206,16 +206,17 @@ Each needs a decision before it changes an app.
 
 ## Where each app is
 
-As of 2026-12-03. "Unreleased" means the code is on a branch, passes the
-app's tests, and has not been inspected in the packaged app on a Mac.
+As of 2026-12-03, for Plait v0.1.0-preview.89 and Sidelit 0.10.0. Sidelit's
+rows passed its tests and shipped before anyone inspected the packaged app on
+a Mac; the same is true of Plait's light default.
 
 | | Plait | Sidelit |
 | --- | --- | --- |
-| Dark default | Stillwater Deep | Its own amber dark in 0.9.1; Stillwater Deep unreleased |
-| Light default | Its own light; Stillwater Light unreleased | Its own amber light in 0.9.1; Stillwater Light unreleased |
-| Four tones | Built, with its own bands | Unreleased |
-| Three button kinds | Built | Unreleased |
-| Marks | Built | Unreleased |
-| Floating shadow | Built | Unreleased |
-| Interface font | Plex Sans, system as a setting | System in 0.9.1; Plex Sans with system as a setting unreleased |
-| Words | `Edit` for a change request | `Change` unreleased |
+| Dark default | Stillwater Deep | Stillwater Deep |
+| Light default | Stillwater Light | Stillwater Light |
+| Four tones | Built, with its own bands | Built |
+| Three button kinds | Built | Built |
+| Marks | Built | Built |
+| Floating shadow | Built | Built |
+| Interface font | Plex Sans, system as a setting | Plex Sans, system as a setting |
+| Words | `Edit` for a change request | `Explain`, `Review`, `Change` |
