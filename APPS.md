@@ -206,16 +206,16 @@ Each needs a decision before it changes an app.
 
 ## Where each app is
 
-As of 2026-12-03. A row marked unreleased is on a branch and has not been
-inspected in the packaged app.
+As of 2026-12-03. "Unreleased" means the code is on a branch, passes the
+app's tests, and has not been inspected in the packaged app on a Mac.
 
 | | Plait | Sidelit |
 | --- | --- | --- |
 | Dark default | Stillwater Deep | Its own amber dark in 0.9.1; Stillwater Deep unreleased |
-| Light default | Its own light; Stillwater Light is agreed, not built | Its own amber light in 0.9.1; Stillwater Light unreleased |
-| Four tones | Built, with its own bands | Roles and bands unreleased; views not yet set to them |
-| Three button kinds | Built | Planned |
-| Marks | Built | Planned |
-| Floating shadow | Built | Planned |
-| Interface font | Plex Sans, system as a setting | System; Plex Sans planned |
-| Words | `Edit` for a change request | `Change` planned |
+| Light default | Its own light; Stillwater Light unreleased | Its own amber light in 0.9.1; Stillwater Light unreleased |
+| Four tones | Built, with its own bands | Unreleased |
+| Three button kinds | Built | Unreleased |
+| Marks | Built | Unreleased |
+| Floating shadow | Built | Unreleased |
+| Interface font | Plex Sans, system as a setting | System in 0.9.1; Plex Sans with system as a setting unreleased |
+| Words | `Edit` for a change request | `Change` unreleased |
