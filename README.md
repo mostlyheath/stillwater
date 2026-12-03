@@ -236,6 +236,10 @@ If Ghostty is installed, you can validate the theme with its parser:
 /Applications/Ghostty.app/Contents/MacOS/ghostty +validate-config --config-file="$PWD/themes/Stillwater"
 ```
 
+## Apps
+
+[Stillwater for apps](APPS.md) is the design language shared by [Plait](https://github.com/mostlyheath/plait) and [Sidelit](https://github.com/mostlyheath/sidelit): what each color is for in an app, how text steps down in tone, the button kinds, and how state is shown.
+
 ## Credits
 
 Built on the work of [Nord](https://www.nordtheme.com/) and [Dracula](https://draculatheme.com/). Stillwater is an independent theme, not an official variant of either. Parent values used for comparison come from the themes bundled with [Ghostty](https://ghostty.org/).

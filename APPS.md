@@ -1,0 +1,221 @@
+# Stillwater for apps
+
+The design language shared by [Plait](https://github.com/mostlyheath/plait) and
+[Sidelit](https://github.com/mostlyheath/sidelit). The palette in this
+repository already gives terminals and editors one set of colors. This page
+does the same for the two apps: what each color is for, how text steps down in
+tone, what a button looks like, and how state is shown.
+
+**Version 1, 2026-12-03.** Most of these rules were first written in Plait's
+`DESIGN.md`. They are collected here so that both apps follow one copy.
+
+[`DESIGN.md`](DESIGN.md) in this repository describes the offline guide page,
+which is a document and has its own rules (system fonts, no shadows). This
+page is about apps.
+
+## How this page is used
+
+- Change the language here first, then in each app. An app's `DESIGN.md` names
+  the version of this page it follows and lists where it still differs.
+- This page holds what the apps share. Each app keeps its own layout, the
+  short list of things that define it, and its own build order.
+- Role values below are written by hand for now. Exporting them from
+  `palette.js`, as the terminal themes are, is [not built](#open).
+- Where an app is not yet in step, [the table at the end](#where-each-app-is)
+  says so. Nothing here describes an app as it will be.
+
+## Rules for drawing
+
+1. **Two grounds.** The window is the navigation fill. The work sits on it as
+   one sheet in the background fill, with its own corners. Separate regions by
+   the step between the two grounds first, then a hairline, and only then an
+   outline.
+2. **Four tones of text.** Emphasis, text, secondary, and hint, each clearly
+   dimmer than the one before. A fifth, faint, is for decoration and disabled
+   controls and never carries information by itself. Decide what the person
+   reads first and dim the rest.
+3. **One emphasized action.** A view has at most one primary button: the
+   action the person most likely came for. A button looks like a button: it
+   has a fill or an outline at rest, or gains one on hover.
+4. **Controls answer.** Hover changes the fill at once. Pressing dims the
+   control until release. Keyboard focus draws the focus outline. A disabled
+   control says why in hover text.
+5. **A shadow means floating.** A shadow marks something that sits above the
+   work and will go away: a menu, a picker, a palette, a toast. Resting
+   surfaces have none.
+6. **Motion is feedback.** Nothing moves for decoration. One mark may repeat:
+   the running mark. Other motion answers an action of the person, lasts 200
+   ms at most, never delays the action, and is skipped under Reduce Motion.
+7. **Color is state.** The five accents carry state and code. Chrome is
+   neutral. A state always has a word or a mark beside its color.
+8. **One set of marks.** A state is a mark and a word, and they are the same
+   mark and word everywhere that state appears.
+9. **Say it once.** A state appears once in each region. Do not add a second
+   place that counts the same thing.
+10. **Draw what is known.** A line with no data is not drawn. No count of
+    zero, no placeholder for a part that is not built, and no words that claim
+    more than the app can tell.
+
+## Color roles
+
+Surfaces and text. Background, text, and secondary are the terminal
+background, foreground, and comment color (ANSI 8) from `palette.js`; the
+other roles are set for apps.
+
+| Role | Used for | Deep | Stillwater | Light |
+| --- | --- | --- | --- | --- |
+| Navigation | The window; sidebars; wells inside a raised surface | `#11131b` | `#191c26` | `#eaedf6` |
+| Background | The sheet the work sits on; code and diffs | `#171a24` | `#1f222e` | `#f4f5fb` |
+| Panel | A box that rests on the sheet; the head of a list | `#1f2330` | `#2b303f` | `#fbfbfe` |
+| Raised | Menus, pickers, toasts, standard buttons | `#272c3b` | `#313647` | `#ffffff` |
+| Hairline | Rules between regions | `#252a38` | `#313547` | `#dfe3ee` |
+| Control outline | Outlines of fields, boxes, and floating surfaces | `#363d52` | `#464d66` | `#cbd1e2` |
+| Selection | The selected row, tab, or segment | `#262b3a` | `#2e3243` | `#e3e7f2` |
+| Emphasis | Titles, the selected item, the primary button's fill | `#e9ecf4` | `#eef0f6` | `#1b2034` |
+| Text | Reading text and values | `#c6ccda` | `#dfe3ed` | `#242a3e` |
+| Secondary | Labels, controls at rest | `#9099b1` | `#9da5bf` | `#4d5973` |
+| Hint | Ages, counts, paths, placeholders, key hints | `#7a8297` | `#82889f` | `#616c84` |
+| Faint | Decoration, disabled controls | `#545c73` | `#5f667a` | `#a3aac0` |
+
+Hover is white at 4% on a dark ground and the emphasis color at 4% on a light
+one.
+
+Accents. Each means the same thing in both apps.
+
+| Accent | Means | Dark | Light |
+| --- | --- | --- | --- |
+| Mint | Added, new, passed, finished and not yet read | `#70d689` | `#124428` |
+| Frost | Focus, links, running, modified | `#74cde2` | `#126171` |
+| Orchid | The cursor, keywords, identity | `#ec8ac7` | `#852261` |
+| Sand | Waiting for the person: unsaved, a conflict, an approval, a warning | `#eec96e` | `#76510b` |
+| Coral | Failed, an error, removed | `#ec7368` | `#a4392c` |
+
+Periwinkle (`#8994e5`, `#2a276e`) marks functions in code and has no meaning
+in chrome.
+
+## Contrast bands
+
+Measured as WCAG contrast against the background unless a row says otherwise.
+Every theme an app ships keeps the floors and the steps, including themes that
+are not Stillwater.
+
+| Tone | Band | Deep | Stillwater | Light |
+| --- | --- | --- | --- | --- |
+| Emphasis | Above text | 14.7 | 13.9 | 14.8 |
+| Text | 9.5 or more in a Stillwater theme | 10.8 | 12.3 | 13.1 |
+| Secondary | At least 1.3 times hint | 6.1 | 6.5 | 6.5 |
+| Hint | 4.5 or more on background and navigation; 3.5 or more on panel and raised | 4.5 | 4.5 | 4.8 |
+| Faint | Below hint; no floor, because it never carries information alone | 2.6 | 2.8 | 2.1 |
+
+- Text is at least 1.3 times secondary in contrast ratio, and secondary at
+  least 1.3 times hint.
+- The hint floor follows this repository's Readable Quiet Rule: do not make
+  text quiet by dimming it below 4.5:1.
+- Navigation is the darker of the two grounds in a dark theme and in a light
+  one, so the sheet reads as lying on it.
+- An accent keeps 3:1 or more on background, panel, and raised, and 4.5:1 or
+  more where it colors text.
+
+## Buttons
+
+Three kinds.
+
+| Kind | At rest | Hover | Pressed |
+| --- | --- | --- | --- |
+| Primary | Emphasis fill, background-colored text | 88% opacity | 70% opacity |
+| Standard | Raised fill, control outline, text | Selection fill | 70% opacity |
+| Quiet | No fill, secondary text | Hover fill, text | 60% opacity |
+
+A destructive action is a quiet button in coral. The primary button is neutral
+so that color stays free for state.
+
+## Marks
+
+- A state is a dot and a word. Dots are 7 across, or 9 where a card or bar
+  names the state. A hollow dot means nothing is happening.
+- The running mark is a ring three quarters closed, in frost, turning once in
+  0.9 seconds. Under Reduce Motion it is the same ring, still. It is the only
+  thing that moves on its own.
+- Mint, sand, and coral dots mean what the [accents](#color-roles) mean.
+
+## Shape and size
+
+| Token | Value |
+| --- | --- |
+| Corners: controls and rows | 7 |
+| Corners: chips, tabs in a panel, menu items | 6 |
+| Corners: the sheet, cards, menus, boxes | 12 |
+| Corners: a palette | 14 |
+| Corners: pills and dots | full |
+| Buttons | 28 high, or 24 in a row that is 28 to 30 high; 12-point medium |
+| Icon buttons | 28 square, or 22 inside a row; glyphs 16 |
+| Focus | A 1.5-point outline in frost, 1 outside the control |
+| Floating shadow, dark | `0 18 44 -12` black at 70%, and `0 2 8` black at 40% |
+| Floating shadow, light | `0 14 36 -12` `#242a3e` at 22%, and `0 2 6` at 8% |
+| Spacing | A 4-point base |
+
+Sizes are points, which are CSS pixels in a web view.
+
+## Type
+
+The interface font is IBM Plex Sans in Regular, Medium, and SemiBold, bundled
+under the SIL Open Font License, with the system font as a setting. Code,
+paths, commands, and branches use the code font. Numbers that change in place
+use tabular figures.
+
+| Size | Used for |
+| --- | --- |
+| 14 semibold | A view's title |
+| 13.5 | Rows and menus |
+| 12 | Buttons, tabs, labels |
+| 11 | Ages, counts, state words; the minimum |
+
+An app's reading text has its own size: a conversation and a document are read
+differently.
+
+## Words
+
+The apps use the same word for the same thing.
+
+| Thing | Word |
+| --- | --- |
+| Asking an agent about a selected passage | `Explain`, `Review`, `Change` |
+| What is sent | A request |
+| A request kept to send later | A note; `Save as note`; the list is `Notes` |
+| Clearing the marks on what an agent changed | `Mark reviewed` |
+| Opening a folder | `Open Folder…` |
+
+Delivery is not completion. Neither app says a request succeeded because an
+agent received it or finished a turn.
+
+## Open
+
+Each needs a decision before it changes an app.
+
+- **Deep's text in Plait.** Plait's Stillwater Deep uses `#cdd2df` for text
+  and `#9aa2b8` for secondary. `palette.js` has `#c6ccda` and `#9099b1`. This
+  page follows `palette.js`.
+- **The hint floor in Plait.** Plait's bands allow hint text from 3.5:1 and
+  ask for a step of 1.35. This page asks for 4.5:1 and a step of 1.3, because
+  a 4.5:1 floor leaves too little room for 1.35.
+- **Sidelit's original Stillwater theme** raises its chrome above the paper
+  so that the document matches a terminal beside it. That reverses the two
+  grounds. Sidelit's Deep and Light follow this page.
+- **Exports.** `palette.js` does not yet hold the app roles, and nothing
+  generates an app's theme from it.
+
+## Where each app is
+
+As of 2026-12-03. A row marked unreleased is on a branch and has not been
+inspected in the packaged app.
+
+| | Plait | Sidelit |
+| --- | --- | --- |
+| Dark default | Stillwater Deep | Its own amber dark in 0.9.1; Stillwater Deep unreleased |
+| Light default | Its own light; Stillwater Light is agreed, not built | Its own amber light in 0.9.1; Stillwater Light unreleased |
+| Four tones | Built, with its own bands | Roles and bands unreleased; views not yet set to them |
+| Three button kinds | Built | Planned |
+| Marks | Built | Planned |
+| Floating shadow | Built | Planned |
+| Interface font | Plex Sans, system as a setting | System; Plex Sans planned |
+| Words | `Edit` for a change request | `Change` planned |
