@@ -6,8 +6,10 @@ repository already gives terminals and editors one set of colors. This page
 does the same for the two apps: what each color is for, how text steps down in
 tone, what a button looks like, and how state is shown.
 
-**Version 1, 2026-12-03.** Most of these rules were first written in Plait's
+**Version 2, 2026-12-04.** Most of these rules were first written in Plait's
 `DESIGN.md`. They are collected here so that both apps follow one copy.
+Version 2 adds whole borders, one meaning for each effect, the spacing scale,
+lining up by eye, empty and waiting views, and the list for checking a view.
 
 [`DESIGN.md`](DESIGN.md) in this repository describes the offline guide page,
 which is a document and has its own rules (system fonts, no shadows). This
@@ -88,6 +90,12 @@ Four words, in this order when they pull against each other. Each has a test.
     blockquote keeps a hairline on its left, in the hairline color. A line
     between two panes is a divider, and a line that shows where a dragged item
     will land stands on its own; neither is a border.
+12. **Each effect means one thing.** A fill is a surface or a selection. An
+    outline is a control or something floating. A shadow is floating. Color is
+    state. Weight is importance. Nothing is added to make a view look
+    finished: no gradient, no glow, no badge that only decorates, and no
+    second effect where one already says it. If taking an effect away loses no
+    meaning, take it away.
 
 ## Color roles
 
@@ -185,9 +193,33 @@ so that color stays free for state.
 | Focus | A 1.5-point outline in frost, 1 outside the control |
 | Floating shadow, dark | `0 18 44 -12` black at 70%, and `0 2 8` black at 40% |
 | Floating shadow, light | `0 14 36 -12` `#242a3e` at 22%, and `0 2 6` at 8% |
-| Spacing | A 4-point base |
+| Spacing | The [scale](#space) below |
 
 Sizes are points, which are CSS pixels in a web view.
+
+## Space
+
+Space is drawn on purpose, like a line or a fill. It is the first thing that
+separates and groups, before any rule.
+
+- **One scale.** Gaps, padding, and margins are 4, 8, 12, 16, 24, or 32.
+  Inside a control, 2 and 6 are also allowed, between a glyph and its label
+  or around a mark. A value that is not on the scale is a mistake, not a
+  taste.
+- **Nearness is belonging.** The space inside a group is smaller than the
+  space around it, by at least one step of the scale. A label sits closer to
+  its own control than to the next one.
+- **Space before lines.** Inside a region, separate groups with space. Add a
+  hairline only when space alone would have to be larger than 24.
+- **Room is not a vacancy.** An empty part of a view is not a place waiting
+  for a control. A view that looks half empty and says one thing clearly is
+  finished.
+- **Line up by eye.** Text shares a left edge with the text above it, not
+  with the box that holds it. Controls at the end of rows end on one edge,
+  whether or not every row has every control. Count the vertical edges in a
+  view and remove the ones that are almost the same. A glyph is centered by
+  its weight, so a triangle or an arrow sits a little toward its point.
+  Numbers in a column align right and use tabular figures.
 
 ## Type
 
@@ -202,6 +234,10 @@ use tabular figures.
 | 13.5 | Rows and menus |
 | 12 | Buttons, tabs, labels |
 | 11 | Ages, counts, state words; the minimum |
+
+These four sizes are the whole scale for chrome. When something needs to
+lead, change its weight or its tone before its size, and do not add a fifth
+size for one view.
 
 An app's reading text has its own size: a conversation and a document are read
 differently.
@@ -247,6 +283,53 @@ brings one group of hidden things back, is off by default, and is remembered.
 There is no single switch for everything, and no control is shown on hover
 that is not also shown on focus.
 
+## Empty and waiting
+
+A view is designed for three moments: with its content, before it has any, and
+while the content is on its way.
+
+- **An empty view says what belongs in it and offers the one action that
+  starts it.** That action is the view's main action. One sentence, no
+  picture, and no list of things the person could do. This is the first thing
+  a new person sees, so it gets the same care as the full view.
+- **An empty part of a full view is not drawn**, as rule 10 says. Empty is
+  announced only when the whole view is empty.
+- **Waiting keeps its place.** Draw at once everything already known: the
+  title, the frame, the headings, and the last content if there was any.
+  Where the rest will arrive, show the running mark and a word, in the space
+  the content will take. When it arrives, nothing that was already drawn
+  moves.
+- **Never a blank view with a mark in the middle**, and no grey shapes
+  standing in for content. A stand-in claims a shape the app does not know
+  yet, and it would be a second thing that moves on its own.
+
+## Checking a view
+
+Look at the drawn view, not the code. Each line is something to do, and the
+view passes or it does not.
+
+1. **Blur it.** One thing still leads, and the main action can be found
+   without reading.
+2. **Count the text sizes.** No more than the four in [Type](#type), plus the
+   app's reading text.
+3. **Measure the gaps.** Each is on the [scale](#space), and gaps inside a
+   group are smaller than the gaps around it.
+4. **Follow the edges.** Text lines up with text, and row ends line up with
+   row ends.
+5. **Take each effect away in turn.** A line, fill, shadow, or color that
+   loses no meaning when it goes should go.
+6. **Find every color.** Each is a state with its word or mark beside it.
+7. **Read the dimmest text on its own ground.** It passes its
+   [band](#contrast-bands).
+8. **Point to what can be pressed.** Everything shown at rest that can be
+   pressed looks like it, and everything hidden is reached by keyboard focus
+   as well as hover.
+9. **Empty it.** With no content, the view says what belongs in it and offers
+   one action.
+10. **Slow it down.** With the content delayed, nothing already drawn moves
+    when it arrives.
+11. **Leave it alone for ten seconds.** Only the running mark moves.
+
 ## Open
 
 Each needs a decision before it changes an app.
@@ -278,5 +361,7 @@ a Mac; the same is true of Plait's light default.
 | Marks | Built | Built |
 | Floating shadow | Built | Built |
 | Whole borders | Not built | Not built |
+| Spacing scale | Not in step: uses 5, 7, 9, 10, and 14 | Not in step: uses 3, 5, 9, 10, and 20 |
+| Empty and waiting views | Not checked | Not checked |
 | Interface font | Plex Sans, system as a setting | Plex Sans, system as a setting |
 | Words | `Edit` for a change request | `Explain`, `Review`, `Change` |
