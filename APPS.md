@@ -81,6 +81,13 @@ Four words, in this order when they pull against each other. Each has a test.
 10. **Draw what is known.** A line with no data is not drawn. No count of
     zero, no placeholder for a part that is not built, and no words that claim
     more than the app can tell.
+11. **A border is whole.** A box has a border on all four sides or none. One
+    side of a box never carries color or meaning. A selected row is a deeper
+    fill and stronger text. A status is a mark and a word, and may tint the
+    fill. Nested or quoted text is indented and dimmer; only a Markdown
+    blockquote keeps a hairline on its left, in the hairline color. A line
+    between two panes is a divider, and a line that shows where a dragged item
+    will land stands on its own; neither is a border.
 
 ## Color roles
 
@@ -270,5 +277,6 @@ a Mac; the same is true of Plait's light default.
 | Three button kinds | Built | Built |
 | Marks | Built | Built |
 | Floating shadow | Built | Built |
+| Whole borders | Not built | Not built |
 | Interface font | Plex Sans, system as a setting | Plex Sans, system as a setting |
 | Words | `Edit` for a change request | `Explain`, `Review`, `Change` |
