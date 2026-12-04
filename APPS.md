@@ -253,6 +253,10 @@ The apps use the same word for the same thing.
 | A request kept to send later | A note; `Save as note`; the list is `Notes` |
 | Clearing the marks on what an agent changed | `Mark reviewed` |
 | Opening a folder | `Open Folder…` |
+| When an agent asks before it acts | Approvals: `Ask each time`, `Automatic` |
+| Whether a project's commands are sandboxed | The command policy: `Sandboxed`, `Trusted` |
+| Another agent's own modes | Permissions, labelled as that agent gives them |
+| Starting work when the checkout is busy | `Own worktree`, `Wait` |
 
 Delivery is not completion. Neither app says a request succeeded because an
 agent received it or finished a turn.
@@ -360,7 +364,7 @@ a Mac; the same is true of Plait's light default.
 | Three button kinds | Built | Built |
 | Marks | Built | Built |
 | Floating shadow | Built | Built |
-| Whole borders | Not built | Not built |
+| Whole borders | Built on `main` on 2026-12-04; not yet in a release | Built on `main` on 2026-12-05; not yet in a release |
 | Spacing scale | Not in step: uses 5, 7, 9, 10, and 14 | Not in step: uses 3, 5, 9, 10, and 20 |
 | Empty and waiting views | Not checked | Not checked |
 | Interface font | Plex Sans, system as a setting | Plex Sans, system as a setting |
