@@ -11,6 +11,9 @@ tone, what a button looks like, and how state is shown.
 Version 2 adds whole borders, one meaning for each effect, the spacing scale,
 lining up by eye, empty and waiting views, and the list for checking a view.
 
+**Version 3, 2026-12-05.** Adds the still frost dot for the parts of a task
+that run at once, and the word for the agents an agent starts.
+
 [`DESIGN.md`](DESIGN.md) in this repository describes the offline guide page,
 which is a document and has its own rules (system fonts, no shadows). This
 page is about apps.
@@ -178,6 +181,10 @@ so that color stays free for state.
   0.9 seconds. Under Reduce Motion it is the same ring, still. It is the only
   thing that moves on its own.
 - Mint, sand, and coral dots mean what the [accents](#color-roles) mean.
+- A frost dot, still, is one part of a task that is running: an agent that
+  the task's agent started, or one of several calls made at once. The task's
+  own line carries the running mark and says how many parts are running. One
+  task never shows a row of running marks.
 
 ## Shape and size
 
@@ -257,6 +264,7 @@ The apps use the same word for the same thing.
 | Whether a project's commands are sandboxed | The command policy: `Sandboxed`, `Trusted` |
 | Another agent's own modes | Permissions, labelled as that agent gives them |
 | Starting work when the checkout is busy | `Own worktree`, `Wait` |
+| An agent that a thread's agent starts | An agent; the list is `Agents` |
 
 Delivery is not completion. Neither app says a request succeeded because an
 agent received it or finished a turn.
@@ -363,6 +371,7 @@ a Mac; the same is true of Plait's light default.
 | Four tones | Built, with its own bands | Built |
 | Three button kinds | Built | Built |
 | Marks | Built | Built |
+| Frost dots for the parts of a task | Not built: every running call has its own running mark, and agents an agent starts are not shown | Not checked |
 | Floating shadow | Built | Built |
 | Whole borders | Built on `main` on 2026-12-04; not yet in a release | Built on `main` on 2026-12-05; not yet in a release |
 | Spacing scale | In step, except the numbers its design document names: the thread card, message bubble, approval card, and message box | Not in step: uses 3, 5, 9, 10, and 20 |
