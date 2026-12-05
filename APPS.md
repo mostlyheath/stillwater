@@ -365,7 +365,7 @@ a Mac; the same is true of Plait's light default.
 | Marks | Built | Built |
 | Floating shadow | Built | Built |
 | Whole borders | Built on `main` on 2026-12-04; not yet in a release | Built on `main` on 2026-12-05; not yet in a release |
-| Spacing scale | Not in step: uses 5, 7, 9, 10, and 14 | Not in step: uses 3, 5, 9, 10, and 20 |
+| Spacing scale | In step, except the numbers its design document names: the thread card, message bubble, approval card, and message box | Not in step: uses 3, 5, 9, 10, and 20 |
 | Empty and waiting views | Not checked | Not checked |
 | Interface font | Plex Sans, system as a setting | Plex Sans, system as a setting |
 | Words | `Edit` for a change request | `Explain`, `Review`, `Change` |
