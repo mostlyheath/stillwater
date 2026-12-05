@@ -111,7 +111,7 @@ other roles are set for apps.
 | Raised | Menus, pickers, toasts, standard buttons | `#272c3b` | `#313647` | `#ffffff` |
 | Hairline | Rules between regions | `#252a38` | `#313547` | `#dfe3ee` |
 | Control outline | Outlines of fields, boxes, and floating surfaces | `#363d52` | `#464d66` | `#cbd1e2` |
-| Selection | The selected row, tab, or segment | `#262b3a` | `#2e3243` | `#e3e7f2` |
+| Selection | The selected row, tab, or segment | `#3a3e4d` | `#43495b` | `#cacfdd` |
 | Emphasis | Titles, the selected item, the primary button's fill | `#e9ecf4` | `#eef0f6` | `#1b2034` |
 | Text | Reading text and values | `#c6ccda` | `#dfe3ed` | `#242a3e` |
 | Secondary | Labels, controls at rest | `#9099b1` | `#9da5bf` | `#4d5973` |
