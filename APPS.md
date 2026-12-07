@@ -14,6 +14,10 @@ lining up by eye, empty and waiting views, and the list for checking a view.
 **Version 3, 2026-12-05.** Adds the still frost dot for the parts of a task
 that run at once, and the word for the agents an agent starts.
 
+**Version 4, 2026-12-07.** Names the mark in the margin beside a changed
+passage, keeps a field's outline at 3:1, and settles the grounds of Sidelit's
+original Stillwater theme.
+
 [`DESIGN.md`](DESIGN.md) in this repository describes the offline guide page,
 which is a document and has its own rules (system fonts, no shadows). This
 page is about apps.
@@ -92,7 +96,9 @@ Four words, in this order when they pull against each other. Each has a test.
     fill. Nested or quoted text is indented and dimmer; only a Markdown
     blockquote keeps a hairline on its left, in the hairline color. A line
     between two panes is a divider, and a line that shows where a dragged item
-    will land stands on its own; neither is a border.
+    will land stands on its own; neither is a border. A bar in the margin
+    beside a passage, such as the one beside text that changed, is a mark: it
+    stands beside the text and is not the side of a box.
 12. **Each effect means one thing.** A fill is a surface or a selection. An
     outline is a control or something floating. A shadow is floating. Color is
     state. Weight is importance. Nothing is added to make a view look
@@ -113,7 +119,8 @@ other roles are set for apps.
 | Panel | A box that rests on the sheet; the head of a list | `#1f2330` | `#2b303f` | `#fbfbfe` |
 | Raised | Menus, pickers, toasts, standard buttons | `#272c3b` | `#313647` | `#ffffff` |
 | Hairline | Rules between regions | `#252a38` | `#313547` | `#dfe3ee` |
-| Control outline | Outlines of fields, boxes, and floating surfaces | `#363d52` | `#464d66` | `#cbd1e2` |
+| Control outline | Outlines of boxes, buttons, and floating surfaces | `#363d52` | `#464d66` | `#cbd1e2` |
+| Field outline | The outline of a field, which nothing else marks | `#646d8a` | `#707997` | `#7b839e` |
 | Selection | The selected row, tab, or segment | `#3a3e4d` | `#43495b` | `#cacfdd` |
 | Emphasis | Titles, the selected item, the primary button's fill | `#e9ecf4` | `#eef0f6` | `#1b2034` |
 | Text | Reading text and values | `#c6ccda` | `#dfe3ed` | `#242a3e` |
@@ -159,6 +166,8 @@ are not Stillwater.
   one, so the sheet reads as lying on it.
 - An accent keeps 3:1 or more on background, panel, and raised, and 4.5:1 or
   more where it colors text.
+- A field's outline keeps 3:1 or more against the ground it sits on. The
+  outline is the only thing that shows where a field is.
 
 ## Buttons
 
@@ -344,7 +353,7 @@ view passes or it does not.
 
 ## Open
 
-Each needs a decision before it changes an app.
+Each needs a decision before it changes an app, unless it says it has one.
 
 - **Deep's text in Plait.** Plait's Stillwater Deep uses `#cdd2df` for text
   and `#9aa2b8` for secondary. `palette.js` has `#c6ccda` and `#9099b1`. This
@@ -352,11 +361,15 @@ Each needs a decision before it changes an app.
 - **The hint floor in Plait.** Plait's bands allow hint text from 3.5:1 and
   ask for a step of 1.35. This page asks for 4.5:1 and a step of 1.3, because
   a 4.5:1 floor leaves too little room for 1.35.
-- **Sidelit's original Stillwater theme** raises its chrome above the paper
-  so that the document matches a terminal beside it. That reverses the two
-  grounds. Sidelit's Deep and Light follow this page.
 - **Exports.** `palette.js` does not yet hold the app roles, and nothing
-  generates an app's theme from it.
+  generates an app's theme from it. Decided on 2026-12-07: build it once
+  Sidelit's roles hold the values on this page. Until then they are copied by
+  hand.
+
+Settled on 2026-12-07: Sidelit's original Stillwater theme raised its chrome
+above the paper, so that the document matched a terminal beside it. It now
+follows the two grounds, with the Stillwater column above. The paper is still
+the terminal's background.
 
 ## Where each app is
 
@@ -373,6 +386,8 @@ a Mac; the same is true of Plait's light default.
 | Marks | Built | Built |
 | Frost dots for the parts of a task | Not built: every running call has its own running mark, and agents an agent starts are not shown | Not checked |
 | Floating shadow | Built | Built |
+| Field outline at 3:1 | Not checked | Built |
+| Original Stillwater theme on two grounds | Not checked | Not built: its chrome is still raised |
 | Whole borders | Built on `main` on 2026-12-04; not yet in a release | Built on `main` on 2026-12-05; not yet in a release |
 | Spacing scale | In step, except the numbers its design document names: the thread card, message bubble, approval card, and message box | Not in step: uses 3, 5, 9, 10, and 20 |
 | Empty and waiting views | Not checked | Not checked |
