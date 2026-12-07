@@ -365,6 +365,14 @@ Each needs a decision before it changes an app, unless it says it has one.
   generates an app's theme from it. Decided on 2026-12-07: build it once
   Sidelit's roles hold the values on this page. Until then they are copied by
   hand.
+- **Stillwater's hint on a raised surface.** The Stillwater column's hint,
+  `#82889f`, measures 3.4:1 on its raised fill, `#313647`. The band asks for
+  3.5. Sidelit keeps `#888fa7`, which measures 3.7 there and passes on the
+  other three grounds.
+- **Coral as text on a warning fill.** Coral, `#ec7368`, measures 3.9:1 on
+  Sidelit's warning fill in Deep and 3.7 in Stillwater, where error text needs
+  4.5. Sidelit keeps the brighter `#f38a7f` in those two themes. This page has
+  no role for a warning fill, so it has no band for text on one.
 
 Settled on 2026-12-07: Sidelit's original Stillwater theme raised its chrome
 above the paper, so that the document matched a terminal beside it. It now
