@@ -238,7 +238,7 @@ If Ghostty is installed, you can validate the theme with its parser:
 
 ## Apps
 
-[Stillwater for apps](APPS.md) is the design language shared by [Plait](https://github.com/mostlyheath/plait) and [Sidelit](https://github.com/mostlyheath/sidelit): what each color is for in an app, how text steps down in tone, the button kinds, and how state is shown.
+[Stillwater for apps](APPS.md) is the design language shared by [Plait](https://github.com/mostlyheath/plait) and [Sidelit](https://github.com/mostlyheath/sidelit): what each color is for in an app, how text steps down in tone, the button kinds, and how state is shown. Its color roles are in `palette.js`, and [`themes/apps/`](themes/apps) has them as CSS custom properties for an app to copy.
 
 ## Credits
 

@@ -476,9 +476,69 @@
     }, null, 2) + "\n";
   }
 
+  // The roles the apps draw with (APPS.md, "Color roles"). Background, text, secondary, and the accents come from
+  // the terminal palette above; the rest are set for apps. tests/apps.test.cjs holds APPS.md's tables to these.
+  const appSurfaces = {
+    "stillwater-deep": {
+      navigation: "#11131b", panel: "#1f2330", raised: "#272c3b", hairline: "#252a38",
+      "control-outline": "#363d52", "field-outline": "#646d8a", selection: "#3a3e4d",
+      emphasis: "#e9ecf4", hint: "#7a8297", faint: "#545c73",
+    },
+    stillwater: {
+      navigation: "#191c26", panel: "#2b303f", raised: "#313647", hairline: "#313547",
+      "control-outline": "#464d66", "field-outline": "#707997", selection: "#43495b",
+      emphasis: "#eef0f6", hint: "#82889f", faint: "#5f667a",
+    },
+    "stillwater-light": {
+      navigation: "#eaedf6", panel: "#fbfbfe", raised: "#ffffff", hairline: "#dfe3ee",
+      "control-outline": "#cbd1e2", "field-outline": "#7b839e", selection: "#cacfdd",
+      emphasis: "#1b2034", hint: "#616c84", faint: "#a3aac0",
+    },
+  };
+
+  function appRoles(p) {
+    const set = appSurfaces[p.id];
+    return {
+      navigation: set.navigation,
+      background: p.background,
+      panel: set.panel,
+      raised: set.raised,
+      hairline: set.hairline,
+      "control-outline": set["control-outline"],
+      "field-outline": set["field-outline"],
+      selection: set.selection,
+      // A wash at 4%: white on a dark ground, the emphasis color on a light one.
+      hover: (p.mode === "light" ? set.emphasis : "#ffffff") + "0a",
+      emphasis: set.emphasis,
+      text: p.foreground,
+      secondary: p.ansi[8],
+      hint: set.hint,
+      faint: set.faint,
+      mint: p.ansi[2],
+      frost: p.ansi[6],
+      orchid: p.ansi[5],
+      sand: p.ansi[3],
+      coral: p.ansi[1],
+      periwinkle: p.ansi[4],
+      cursor: p["cursor-color"],
+    };
+  }
+
+  // One custom property for each role. An app copies this file and maps the roles to its own names.
+  function serializeApp(p) {
+    return [
+      `/* ${p.name}: the app roles in APPS.md. Written by scripts/export-themes.cjs from palette.js. */`,
+      ":root {",
+      ...Object.entries(appRoles(p)).map(([role, value]) => `  --stillwater-${role}: ${value};`),
+      "}",
+      "",
+    ].join("\n");
+  }
+
   const api = {
     palette, deepPalette, lightPalette, palettes, references, ansiNames, contrast, oklch, separation, fade, serialize,
     neovimColors, serializeNeovim, serializeTern, serializeHunk, serializeOrcaTerminal, serializeOrcaApp,
+    appRoles, serializeApp,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else globalThis.Stillwater = api;

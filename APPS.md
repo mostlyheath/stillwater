@@ -54,8 +54,10 @@ Four words, in this order when they pull against each other. Each has a test.
   the version of this page it follows and lists where it still differs.
 - This page holds what the apps share. Each app keeps its own layout, the
   short list of things that define it, and its own build order.
-- Role values below are written by hand for now. Exporting them from
-  `palette.js`, as the terminal themes are, is [not built](#open).
+- Role values below are held in `palette.js`, as the terminal themes are.
+  `themes/apps/` has them as CSS custom properties, one file for each theme,
+  and a test holds the tables on this page to them. An app copies the files
+  and maps each role to its own name.
 - Where an app is not yet in step, [the table at the end](#where-each-app-is)
   says so. Nothing here describes an app as it will be.
 
@@ -361,10 +363,6 @@ Each needs a decision before it changes an app, unless it says it has one.
 - **The hint floor in Plait.** Plait's bands allow hint text from 3.5:1 and
   ask for a step of 1.35. This page asks for 4.5:1 and a step of 1.3, because
   a 4.5:1 floor leaves too little room for 1.35.
-- **Exports.** `palette.js` does not yet hold the app roles, and nothing
-  generates an app's theme from it. Decided on 2026-12-07: build it once
-  Sidelit's roles hold the values on this page. Until then they are copied by
-  hand.
 - **Stillwater's hint on a raised surface.** The Stillwater column's hint,
   `#82889f`, measures 3.4:1 on its raised fill, `#313647`. The band asks for
   3.5. Sidelit keeps `#888fa7`, which measures 3.7 there and passes on the
@@ -381,9 +379,9 @@ the terminal's background.
 
 ## Where each app is
 
-As of 2026-12-03, for Plait v0.1.0-preview.89 and Sidelit 0.10.0. Sidelit's
-rows passed its tests and shipped before anyone inspected the packaged app on
-a Mac; the same is true of Plait's light default.
+Plait's column is as of 2026-12-03, for v0.1.0-preview.89; its light default
+shipped before anyone inspected the packaged app on a Mac. Sidelit's column is
+as of 2026-12-07, for 0.10.3, the day its packaged app was inspected on a Mac.
 
 | | Plait | Sidelit |
 | --- | --- | --- |
@@ -392,12 +390,13 @@ a Mac; the same is true of Plait's light default.
 | Four tones | Built, with its own bands | Built |
 | Three button kinds | Built | Built |
 | Marks | Built | Built |
-| Frost dots for the parts of a task | Not built: every running call has its own running mark, and agents an agent starts are not shown | Not checked |
+| Frost dots for the parts of a task | Not built: every running call has its own running mark, and agents an agent starts are not shown | Nothing to apply it to: a request is one task, with one running mark |
 | Floating shadow | Built | Built |
 | Field outline at 3:1 | Not checked | Built |
-| Original Stillwater theme on two grounds | Not checked | Not built: its chrome is still raised |
-| Whole borders | Built on `main` on 2026-12-04; not yet in a release | Built on `main` on 2026-12-05; not yet in a release |
-| Spacing scale | In step, except the numbers its design document names: the thread card, message bubble, approval card, and message box | Not in step: uses 3, 5, 9, 10, and 20 |
-| Empty and waiting views | Not checked | Not checked |
+| Original Stillwater theme on two grounds | Not checked | Built, in 0.10.2 |
+| Whole borders | Built on `main` on 2026-12-04; not yet in a release | Built, in 0.10.2 |
+| Spacing scale | In step, except the numbers its design document names: the thread card, message bubble, approval card, and message box | In step in the chrome, in 0.10.2; the rendered page keeps its own reading measures |
+| Empty and waiting views | Not checked | Built, in 0.10.2 |
+| Role values from `palette.js` | Not built: copied by hand | Built on `main` on 2026-12-07; not yet in a release: a test holds its three Stillwater themes to `themes/apps/` |
 | Interface font | Plex Sans, system as a setting | Plex Sans, system as a setting |
 | Words | `Edit` for a change request | `Explain`, `Review`, `Change` |

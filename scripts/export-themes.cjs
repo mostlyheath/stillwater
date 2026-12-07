@@ -1,6 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const { palettes, serialize, serializeNeovim, serializeTern, serializeHunk, serializeOrcaTerminal, serializeOrcaApp } = require("../palette.js");
+const { palettes, serialize, serializeNeovim, serializeTern, serializeHunk, serializeOrcaTerminal, serializeOrcaApp, serializeApp } = require("../palette.js");
 
 function exportsFor(p) {
   return [
@@ -10,6 +10,7 @@ function exportsFor(p) {
     [`themes/hunk/${p.id}.toml`, serializeHunk(p)],
     [`themes/orca/${p.id}-terminal.json`, serializeOrcaTerminal(p)],
     [`themes/orca/${p.id}-app.json`, serializeOrcaApp(p)],
+    [`themes/apps/${p.id}.css`, serializeApp(p)],
   ];
 }
 
